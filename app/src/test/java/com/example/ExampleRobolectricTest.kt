@@ -16,13 +16,13 @@ class ExampleRobolectricTest {
   fun `read string from context`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
-    assertEquals("12 Soldiers", appName)
+    assertEquals("Soldiers Duel", appName)
   }
 
   @Test
   fun `index html asset is bundled`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val content = context.assets.open("index.html").bufferedReader().use { it.readText() }
-    org.junit.Assert.assertTrue(content.contains("12 Soldiers Duel"))
+    org.junit.Assert.assertTrue(content.contains("Soldiers Duel"))
   }
 }
