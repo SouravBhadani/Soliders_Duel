@@ -55,7 +55,7 @@ jobs:
           echo "KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
 
       - name: Run unit tests
-        run: ./gradlew testDebugUnitTest
+        run: ./gradlew --no-configuration-cache testDebugUnitTest
 
       - name: Run lint
         run: ./gradlew lintDebug
