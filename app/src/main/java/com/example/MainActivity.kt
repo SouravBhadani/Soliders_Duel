@@ -32,6 +32,7 @@ import com.example.ui.AdaptiveAdBanner
 import com.example.ui.GameScreen
 import com.example.ui.HowToPlayScreen
 import com.example.ui.MenuScreen
+import com.example.ui.StatsScreen
 import com.example.ui.theme.SoldiersDuelTheme
 import com.google.android.gms.ads.MobileAds
 import kotlinx.coroutines.Dispatchers
@@ -65,6 +66,7 @@ class MainActivity : ComponentActivity() {
           when (uiState.destination) {
             AppDestination.GAME -> viewModel.leaveGame()
             AppDestination.HOW_TO_PLAY -> viewModel.closeHowToPlay()
+            AppDestination.STATS -> viewModel.closeStats()
             AppDestination.MENU -> Unit
           }
         }
@@ -82,11 +84,13 @@ class MainActivity : ComponentActivity() {
                   AppDestination.MENU ->
                     MenuScreen(
                       settings = uiState.settings,
+                      stats = uiState.stats,
                       testResults = uiState.testResults,
                       isRunningTests = uiState.isRunningTests,
                       onUpdateSettings = viewModel::updateSettings,
                       onStartGame = viewModel::startGame,
                       onOpenHowToPlay = viewModel::openHowToPlay,
+                      onOpenStats = viewModel::openStats,
                       onRunSelfTests = viewModel::runSelfTests,
                     )
                   AppDestination.GAME -> {
@@ -99,6 +103,7 @@ class MainActivity : ComponentActivity() {
                         onNewGame = viewModel::leaveGame,
                         onRestart = viewModel::restartGame,
                         onTogglePause = viewModel::togglePause,
+                        onToggleSound = viewModel::toggleSound,
                         onUndo = viewModel::undo,
                         onToggleHints = viewModel::toggleHints,
                         onExit = viewModel::leaveGame,
@@ -107,6 +112,13 @@ class MainActivity : ComponentActivity() {
                   }
                   AppDestination.HOW_TO_PLAY ->
                     HowToPlayScreen(onBack = viewModel::closeHowToPlay)
+                  AppDestination.STATS ->
+                    StatsScreen(
+                      stats = uiState.stats,
+                      settings = uiState.settings,
+                      onResetStats = viewModel::resetStats,
+                      onBack = viewModel::closeStats,
+                    )
                 }
               }
             }

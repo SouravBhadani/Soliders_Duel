@@ -1,6 +1,6 @@
 {
-  "name": "Remix HTML to Android Converter",
-  "description": "Easily convert your HTML web pages into fully functional Android mobile applications with a single click.",
+  "name": "Soldiers Duel",
+  "description": "Soldiers Duel traditional board game app with AI and local multiplayer.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -20,6 +20,7 @@ enum class AppDestination {
   MENU,
   GAME,
   HOW_TO_PLAY,
+  STATS,
 }
 
 data class MatchState(
@@ -28,6 +29,7 @@ data class MatchState(
   val destinations: List<Int> = emptyList(),
   val history: List<GameState> = emptyList(),
   val result: GameResult? = null,
+  val statsRecorded: Boolean = false,
   val paused: Boolean = false,
   val elapsedSeconds: Int = 0,
   val moveTrail: List<Move> = emptyList(),
@@ -49,6 +51,7 @@ data class MatchState(
 data class SoldiersUiState(
   val destination: AppDestination = AppDestination.MENU,
   val settings: GameSettings = GameSettings(),
+  val stats: GameStats = GameStats(),
   val match: MatchState? = null,
   val testResults: List<SelfTestResult>? = null,
   val isRunningTests: Boolean = false,
@@ -56,9 +59,11 @@ data class SoldiersUiState(
 
 class GameViewModel(application: Application) : AndroidViewModel(application) {
   private val repo = SettingsRepository(application.applicationContext)
+  private val statsRepo = StatsRepository(application.applicationContext)
   private val sound = SoundEffects()
 
-  private val _uiState = MutableStateFlow(SoldiersUiState(settings = repo.load()))
+  private val _uiState =
+    MutableStateFlow(SoldiersUiState(settings = repo.load(), stats = statsRepo.load()))
   val uiState: StateFlow<SoldiersUiState> = _uiState.asStateFlow()
 
   private val _toast = MutableSharedFlow<String>(extraBufferCapacity = 4)
@@ -108,6 +113,23 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     _uiState.update { it.copy(destination = AppDestination.MENU) }
   }
 
+  fun openStats() {
+    sound.play(SoundCue.CLICK, _uiState.value.settings.soundEnabled)
+    _uiState.update { it.copy(destination = AppDestination.STATS, stats = statsRepo.load()) }
+  }
+
+  fun closeStats() {
+    sound.play(SoundCue.CLICK, _uiState.value.settings.soundEnabled)
+    _uiState.update { it.copy(destination = AppDestination.MENU) }
+  }
+
+  fun resetStats() {
+    sound.play(SoundCue.CLICK, _uiState.value.settings.soundEnabled)
+    val fresh = statsRepo.reset()
+    _uiState.update { it.copy(stats = fresh) }
+    _toast.tryEmit("Statistics reset")
+  }
+
   fun togglePause() {
     val m = _uiState.value.match ?: return
     if (m.isOver) return
@@ -121,6 +143,14 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val updated = _uiState.value.settings.copy(hintsEnabled = !_uiState.value.settings.hintsEnabled)
     repo.save(updated)
     _uiState.update { it.copy(settings = updated) }
+  }
+
+  fun toggleSound() {
+    val nextEnabled = !_uiState.value.settings.soundEnabled
+    val updated = _uiState.value.settings.copy(soundEnabled = nextEnabled)
+    repo.save(updated)
+    _uiState.update { it.copy(settings = updated) }
+    sound.play(SoundCue.CLICK, nextEnabled)
   }
 
   fun undo() {
@@ -225,14 +255,29 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
       sound.play(SoundCue.MOVE, settings.soundEnabled)
     }
 
+    var nextStats = state.stats
+    var nextStatsRecorded = m.statsRecorded
     if (result != null) {
       val humanWon =
         result.winner >= 0 && (settings.mode == GameMode.PVP || result.winner == settings.humanSide)
       sound.play(if (result.winner < 0 || humanWon) SoundCue.WIN else SoundCue.LOSE, settings.soundEnabled)
+      if (!nextStatsRecorded) {
+        nextStats =
+          statsRepo.recordMatch(
+            mode = settings.mode,
+            humanSide = settings.humanSide,
+            difficulty = settings.difficulty,
+            winner = result.winner,
+            moves = nextGame.moves,
+            durationSeconds = m.elapsedSeconds,
+          )
+        nextStatsRecorded = true
+      }
     }
 
     _uiState.update {
       it.copy(
+        stats = nextStats,
         match =
           m.copy(
             game = nextGame,
@@ -240,6 +285,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             destinations = nextDests,
             history = nextHistory,
             result = result,
+            statsRecorded = nextStatsRecorded,
             moveTrail = nextTrail,
             trailPlayer = mover,
             lastMoveFrom = move.from,
@@ -248,7 +294,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             capturedPlayer = if (move.captured >= 0) 1 - mover else -1,
             isAiThinking = false,
             moveSeq = m.moveSeq + 1,
-          )
+          ),
       )
     }
     scheduleAiIfNeeded()

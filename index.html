@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>12 Soldiers Duel – Free Heritage Strategy Board Game</title>
-  <meta name="description" content="Play 12 Soldiers Duel, a heritage-inspired strategy board game. Challenge a friend or play against the computer, choose your board size and difficulty, and learn the rules.">
+  <title>Soldiers Duel – Free Heritage Strategy Board Game</title>
+  <meta name="description" content="Play Soldiers Duel, a heritage-inspired strategy board game. Challenge a friend or play against the computer, choose your board size and difficulty, and learn the rules.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#F7F4EE">
+  <meta name="theme-color" content="#EBF3FF">
+  <link rel="icon" type="image/png" href="public/assets/aistudio/Glossy_Pastel_Morris_Board_Icon_fbca789f.png">
   <link rel="canonical" href="https://soldiersduet.games.skyr.space/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="12 Soldiers Duel – Heritage Strategy Game">
-  <meta property="og:description" content="Play a classic 12 Soldiers strategy game online. Challenge a friend or the computer.">
+  <meta property="og:title" content="Soldiers Duel – Heritage Strategy Game">
+  <meta property="og:description" content="Play a classic Soldiers Duel strategy game online. Challenge a friend or the computer.">
   <meta property="og:url" content="https://soldiersduet.games.skyr.space/">
   <meta name="google-adsense-account" content="ca-pub-8111639853717428">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8111639853717428" crossorigin="anonymous"></script>
@@ -20,19 +21,24 @@
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <style>
     :root {
-      --bg: #F7F4EE;
-      --bg-menu-top: #F3ECE0;
-      --bg-game-top: #F2EBE0;
+      --bg: #F3F6FC;
+      --bg-menu-top: #E6F0FE;
+      --bg-game-top: #E8F1FE;
       --surface: #FFFFFF;
-      --surface-variant: #EFEAE0;
-      --secondary-container: #F6EFE0;
-      --primary: #7A2820;
-      --primary-dark: #5A1B15;
-      --primary-container: #F5E9E7;
-      --secondary: #9A742E;
-      --outline: #E2D9C8;
-      --on-surface: #1C1917;
-      --on-surface-variant: #6B635B;
+      --surface-variant: #F1F5FA;
+      --secondary-container: #FDF2F7;
+      --primary: #2F6EC8;
+      --primary-dark: #1E4E96;
+      --primary-container: #EDF5FF;
+      --secondary: #DB5A94;
+      --sky-accent: #3B82F6;
+      --rose-accent: #D9468F;
+      --grad-accent: linear-gradient(90deg, #5B9DF9 0%, #A472CF 52%, #EB6B9D 100%);
+      --grad-pastel: linear-gradient(90deg, #F5F8FE 0%, #FDF1F7 100%);
+      --outline: #DCE5F2;
+      --outline-rose: #ECD7E5;
+      --on-surface: #1E293B;
+      --on-surface-variant: #5B6B7F;
       --emerald: #1F7A4C;
       --green-dot: #16A34A;
       --red-fail: #DC2626;
@@ -61,20 +67,23 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(166, 206, 255, 0.58) 0%, transparent 46%),
+        radial-gradient(circle at 90% 16%, rgba(251, 202, 226, 0.55) 0%, transparent 46%),
+        radial-gradient(circle at 82% 88%, rgba(249, 212, 232, 0.48) 0%, transparent 46%),
+        linear-gradient(160deg, #EBF3FE 0%, #F5F7FC 48%, #FDF0F6 100%);
       transition: background 0.25s ease;
     }
 
-    .app-shell.screen-menu {
-      background: linear-gradient(180deg, var(--bg-menu-top) 0%, var(--bg) 38%, var(--bg) 100%);
-    }
-
-    .app-shell.screen-game {
-      background: linear-gradient(180deg, var(--bg-game-top) 0%, var(--bg) 38%, var(--bg) 100%);
-    }
-
-    .app-shell.screen-how {
-      background: linear-gradient(180deg, rgba(246, 239, 224, 0.72) 0%, var(--bg) 45%, var(--bg) 100%);
+    .app-shell.screen-menu,
+    .app-shell.screen-game,
+    .app-shell.screen-how,
+    .app-shell.screen-stats {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(166, 206, 255, 0.58) 0%, transparent 46%),
+        radial-gradient(circle at 90% 16%, rgba(251, 202, 226, 0.55) 0%, transparent 46%),
+        radial-gradient(circle at 82% 88%, rgba(249, 212, 232, 0.48) 0%, transparent 46%),
+        linear-gradient(160deg, #EBF3FE 0%, #F5F7FC 48%, #FDF0F6 100%);
     }
 
     .screen {
@@ -143,9 +152,10 @@
     /* Hero Card */
     .hero-card {
       width: 100%;
-      border-radius: 24px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7F1E5 100%);
-      border: 1.2px solid #DFD3BE;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(212, 224, 240, 0.9);
+      box-shadow: 0 10px 28px rgba(30, 58, 95, 0.08);
       padding: 20px 18px;
       display: flex;
       flex-direction: column;
@@ -156,20 +166,37 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: var(--secondary-container);
-      border: 1px solid rgba(154, 116, 46, 0.45);
-      color: var(--secondary);
-      font-size: 0.76rem;
+      background: #FFFFFF;
+      border: 1px solid var(--outline);
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.06);
+      color: #475569;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(47, 110, 200, 0.18);
+      flex-shrink: 0;
+    }
+
     .hero-sub {
-      margin: 4px 0 16px;
-      font-size: 0.92rem;
+      margin: 5px 0 16px;
+      font-size: 0.9rem;
       color: var(--on-surface-variant);
       text-align: center;
     }
@@ -192,24 +219,24 @@
       width: 100%;
       min-height: 54px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 169, 106, 0.45);
-      background: linear-gradient(180deg, #8E3127 0%, #6A2018 100%);
+      border: 0;
+      background: var(--grad-accent);
       color: #FFFFFF;
       font-family: var(--font-body);
-      font-size: 1.06rem;
-      font-weight: 800;
+      font-size: 1.04rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 13px 24px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(90, 27, 21, 0.25);
+      box-shadow: 0 10px 22px rgba(91, 157, 249, 0.28);
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     .btn-gradient:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.04);
     }
 
     .btn-gradient:active {
@@ -223,14 +250,65 @@
     /* Surface Cards */
     .setup-card {
       width: 100%;
-      background: var(--surface);
-      border-radius: 22px;
-      border: 1.2px solid rgba(226, 217, 200, 0.8);
-      box-shadow: 0 3px 12px rgba(28, 25, 23, 0.06);
-      padding: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      border: 1px solid rgba(215, 225, 240, 0.95);
+      box-shadow: 0 12px 32px rgba(30, 58, 95, 0.08);
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+
+    .setup-heading {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #1D3549;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .setup-sub {
+      font-size: 0.87rem;
+      color: var(--on-surface-variant);
+      margin: 3px 0 0;
+    }
+
+    .btn-view-stats {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--grad-pastel);
+      border: 1.2px solid var(--outline-rose);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-view-stats:hover {
+      border-color: var(--sky-accent);
+      background: linear-gradient(90deg, #ECF3FE 0%, #FCE9F3 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-view-stats-badge {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--outline);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .row-gap-10 {
@@ -250,49 +328,108 @@
       min-width: 0;
     }
 
+    /* Segmented Pill Track (matches reference Mode / Level strips) */
+    .seg-track {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #F1F5FA;
+      border: 1px solid var(--outline);
+      width: 100%;
+    }
+
+    .seg-track.compact-track {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .inline-controls-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .inline-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .sound-pill-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--outline-rose);
+      background: var(--secondary-container);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sound-pill-btn.off {
+      background: #F1F5FA;
+      border-color: var(--outline);
+      color: var(--on-surface-variant);
+    }
+
     /* Choice Cards */
     .choice-card {
       flex: 1;
       min-width: 0;
-      min-height: 58px;
+      min-height: 60px;
       border-radius: 16px;
       padding: 11px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      background: rgba(239, 234, 224, 0.55);
-      border: 1px solid rgba(226, 217, 200, 0.65);
+      background: #FFFFFF;
+      border: 1.2px solid var(--outline);
       text-align: left;
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
       font-family: inherit;
     }
 
     .choice-card:hover {
-      border-color: rgba(122, 40, 32, 0.45);
+      border-color: #7DB2F7;
     }
 
     .choice-card.selected {
-      background: var(--primary-container);
-      border: 2px solid var(--primary);
+      background: linear-gradient(135deg, #F0F6FF 0%, #FDF2F8 100%);
+      border: 2px solid #3898EC;
+      box-shadow: 0 4px 12px rgba(56, 152, 236, 0.12);
     }
 
     .choice-icon-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(28, 25, 23, 0.1);
-      color: var(--on-surface);
-      transition: background 0.18s ease, color 0.18s ease;
+      background: #F8FAFC;
+      border: 1px solid var(--outline);
+      color: #4A86C5;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .choice-card.selected .choice-icon-badge {
-      background: var(--primary);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      border-color: #93C5FD;
+      color: #2563EB;
     }
 
     .choice-title {
@@ -305,7 +442,7 @@
     }
 
     .choice-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--on-surface-variant);
       white-space: nowrap;
       overflow: hidden;
@@ -322,37 +459,37 @@
     .chip-btn {
       flex: 1;
       min-width: 0;
-      min-height: 44px;
-      border-radius: 12px;
-      padding: 8px 10px;
+      min-height: 40px;
+      border-radius: 999px;
+      padding: 7px 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--on-surface);
-      background: rgba(239, 234, 224, 0.65);
-      border: 1px solid rgba(226, 217, 200, 0.7);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #475569;
+      background: transparent;
+      border: 1px solid transparent;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .chip-btn:hover:not(.selected) {
-      border-color: var(--secondary);
+      color: var(--on-surface);
     }
 
     .chip-btn.selected {
-      background: var(--primary);
+      background: var(--grad-accent);
       color: #FFFFFF;
       font-weight: 700;
-      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(91, 157, 249, 0.25);
     }
 
-    /* Outlined Text Field */
+    /* Outlined Text Field with Goti Dot */
     .field-wrap {
       flex: 1;
       min-width: 0;
@@ -365,26 +502,43 @@
       font-weight: 600;
       color: var(--on-surface-variant);
       margin-bottom: 4px;
-      padding-left: 4px;
+      padding-left: 6px;
+    }
+
+    .input-pill-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-goti-dot {
+      position: absolute;
+      left: 13px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
 
     .outlined-input {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border-radius: 14px;
-      border: 1.3px solid var(--outline);
-      background: var(--surface);
+      border: 1.2px solid var(--outline);
+      background: #FFFFFF;
       color: var(--on-surface);
       font-family: inherit;
-      font-size: 0.95rem;
-      padding: 0 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 0 12px 0 32px;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .outlined-input:focus {
-      border-color: var(--primary);
-      border-width: 1.8px;
+      border-color: var(--sky-accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
     }
 
     /* Goti Gem Pickers */
@@ -497,8 +651,8 @@
     }
 
     .theme-card.selected {
-      background: var(--secondary-container);
-      border: 2.5px solid var(--secondary);
+      background: linear-gradient(135deg, #EDF5FF 0%, #FDF2F7 100%);
+      border: 2.2px solid var(--sky-accent);
     }
 
     .theme-swatch-frame {
@@ -556,19 +710,19 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      background: rgba(239, 234, 224, 0.4);
-      border: 1.2px solid rgba(226, 217, 200, 0.65);
+      background: #F8FAFC;
+      border: 1.2px solid var(--outline);
       font-family: inherit;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .pref-tile:hover {
-      border-color: var(--secondary);
+      border-color: var(--sky-accent);
     }
 
     .pref-tile.checked {
-      background: var(--secondary-container);
-      border-color: var(--secondary);
+      background: var(--grad-pastel);
+      border-color: #C7D9F3;
     }
 
     .pref-tile-icon {
@@ -601,22 +755,22 @@
       height: 10px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: rgba(107, 99, 91, 0.3);
+      background: rgba(100, 116, 139, 0.3);
     }
 
     .pref-tile.checked .pref-indicator {
       background: var(--green-dot);
     }
 
-    /* Secondary Outlined Buttons */
+    /* Secondary Pastel / Outlined Buttons */
     .btn-outlined {
       flex: 1;
       min-width: 0;
       min-height: 48px;
       border-radius: 999px;
-      border: 1.5px solid var(--outline);
-      background: var(--surface);
-      color: var(--primary);
+      border: 1.2px solid var(--outline-rose);
+      background: var(--grad-pastel);
+      color: var(--on-surface);
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 700;
@@ -626,12 +780,12 @@
       gap: 6px;
       padding: 10px 14px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
     }
 
     .btn-outlined:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: var(--primary-container);
+      border-color: var(--sky-accent);
+      background: linear-gradient(90deg, #ECF3FE 0%, #FCE9F3 100%);
     }
 
     .btn-outlined:disabled {
@@ -661,34 +815,62 @@
       color: var(--on-surface);
     }
 
-    /* Game Screen HUD */
+    /* Game Screen HUD & Silk-Sky Board Shell */
+    .game-board-panel {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      border: 1px solid rgba(212, 224, 240, 0.92);
+      box-shadow: 0 12px 32px rgba(30, 58, 95, 0.08);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
     .hud-bar {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      border: 0;
-      background: transparent;
+      border: 1px solid var(--outline);
+      background: rgba(255, 255, 255, 0.88);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       color: var(--on-surface);
-      transition: background 0.15s ease;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-btn:hover:not(:disabled) {
-      background: rgba(28, 25, 23, 0.07);
+      background: #FFFFFF;
+      border-color: var(--sky-accent);
     }
 
     .icon-btn.primary {
       color: var(--primary);
+    }
+
+    .icon-btn.muted {
+      background: #FDF2F7;
+      border-color: var(--outline-rose);
+      color: var(--on-surface-variant);
     }
 
     .icon-btn:disabled {
@@ -703,9 +885,9 @@
       padding: 8px 16px;
       border-radius: 999px;
       background: var(--surface);
-      border: 1.8px solid var(--primary);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      font-size: 0.94rem;
+      border: 1.8px solid var(--sky-accent);
+      box-shadow: 0 3px 10px rgba(30, 58, 95, 0.07);
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--on-surface);
       max-width: 70%;
@@ -719,9 +901,9 @@
       min-width: 0;
       border-radius: 16px;
       padding: 10px 12px;
-      background: var(--surface);
-      border: 1px solid rgba(226, 217, 200, 0.7);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid var(--outline);
+      box-shadow: 0 2px 8px rgba(30, 58, 95, 0.05);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -729,9 +911,9 @@
     }
 
     .duel-card.active {
-      background: var(--secondary-container);
-      border: 2px solid var(--secondary);
-      box-shadow: 0 4px 10px rgba(154, 116, 46, 0.15);
+      background: linear-gradient(135deg, #EFF6FF 0%, #FDF2F8 100%);
+      border: 2px solid var(--sky-accent);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.14);
     }
 
     .duel-info {
@@ -760,20 +942,23 @@
       color: var(--primary);
     }
 
+    /* Reference-inspired Status Bar with Blue Left Accent */
     .hint-pill {
-      align-self: center;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(239, 234, 224, 0.9);
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #F1F6FE 0%, #FDF2F7 100%);
+      border: 1px solid var(--outline);
+      border-left: 4px solid var(--sky-accent);
       color: var(--on-surface);
-      font-size: 0.87rem;
-      font-weight: 500;
-      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
     }
 
     .hint-pill.chain {
-      background: var(--secondary-container);
-      border: 1px solid rgba(154, 116, 46, 0.5);
+      background: linear-gradient(90deg, #EEF2FF 0%, #FCE7F3 100%);
+      border-left-color: var(--rose-accent);
       font-weight: 700;
     }
 
@@ -784,8 +969,11 @@
       max-width: min(94vw, 480px);
       aspect-ratio: 1 / 1;
       margin: 0 auto;
-      border-radius: 28px;
-      box-shadow: 0 10px 26px rgba(75, 45, 20, 0.22);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #F6FAFF 0%, #ECF4FD 100%);
+      border: 1px solid #DCE7F5;
+      padding: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       touch-action: manipulation;
       user-select: none;
     }
@@ -794,41 +982,70 @@
       width: 100%;
       height: 100%;
       display: block;
-      border-radius: 28px;
+      border-radius: 18px;
     }
 
     .board-overlay {
       position: absolute;
       inset: 0;
-      border-radius: 26px;
-      background: rgba(250, 247, 240, 0.92);
+      border-radius: 22px;
+      background: rgba(248, 250, 255, 0.93);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 24px;
       text-align: center;
-      backdrop-filter: blur(3px);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+    }
+
+    .confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .end-overlay-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes springPopIn {
+      0% { opacity: 0; transform: scale(0.84); }
+      65% { opacity: 1; transform: scale(1.025); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    #endOverlay.pop-in .end-overlay-card {
+      animation: springPopIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     .trophy-badge {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #B58E2E 0%, #8C691B 100%);
+      background: var(--grad-accent);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 12px;
+      box-shadow: 0 8px 18px rgba(91, 157, 249, 0.3);
     }
 
     /* Stats Strip */
     .stats-card {
       width: 100%;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.95);
       border-radius: 18px;
-      border: 1.2px solid rgba(226, 217, 200, 0.75);
+      border: 1px solid var(--outline);
       padding: 10px 12px;
       display: flex;
       justify-content: space-evenly;
@@ -843,20 +1060,20 @@
     .stat-value {
       font-size: 1.06rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--sky-accent);
     }
 
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--on-surface-variant);
     }
 
     /* D3 Momentum Card */
     .momentum-card {
       width: 100%;
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.95);
       border-radius: 18px;
-      border: 1.2px solid rgba(226, 217, 200, 0.75);
+      border: 1px solid var(--outline);
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
@@ -888,62 +1105,213 @@
       display: block;
     }
 
-    /* Bottom Action Dock */
+    /* Bottom Action Dock (matches reference pill buttons) */
     .dock-row {
       width: 100%;
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
     .dock-btn {
-      flex: 1;
       min-width: 0;
-      min-height: 56px;
-      border-radius: 16px;
-      padding: 8px 4px;
-      background: var(--surface);
-      border: 1.2px solid rgba(226, 217, 200, 0.75);
+      min-height: 44px;
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 1.2px solid var(--outline);
       color: var(--on-surface);
       font-family: inherit;
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 6px;
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, filter 0.15s ease;
     }
 
     .dock-btn:hover:not(:disabled) {
-      border-color: var(--primary);
+      border-color: var(--sky-accent);
     }
 
     .dock-btn.highlighted {
       background: var(--secondary-container);
-      border-color: var(--secondary);
-      color: var(--primary);
+      border-color: var(--outline-rose);
+      color: var(--on-surface);
+    }
+
+    .dock-btn.primary-dock {
+      background: var(--grad-accent);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(91, 157, 249, 0.25);
     }
 
     .dock-btn:disabled {
-      background: rgba(239, 234, 224, 0.35);
-      color: rgba(28, 25, 23, 0.35);
+      background: #F8FAFC;
+      color: rgba(30, 41, 59, 0.35);
       cursor: default;
     }
 
     .dock-btn-label {
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
     }
 
+    /* Statistics Dashboard Screen (matches Game_Stats reference) */
+    .stats-dash-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      border: 1px solid rgba(212, 224, 240, 0.95);
+      box-shadow: 0 12px 32px rgba(30, 58, 95, 0.08);
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stats-dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-dash-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+      font-weight: 700;
+      color: #1D3549;
+      margin: 0;
+    }
+
+    .btn-reset-stats {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--outline-rose);
+      background: #FFFFFF;
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-reset-stats:hover {
+      background: var(--secondary-container);
+      border-color: var(--rose-accent);
+    }
+
+    .stats-dash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .dash-tile {
+      border-radius: 16px;
+      border: 1px solid #E7EEF7;
+      background: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 100%);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dash-tile-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dash-tile-value {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .dash-tile-value.blue {
+      color: #3B78D8;
+    }
+
+    .dash-tile-value.rose {
+      color: #CF407C;
+    }
+
+    .ai-ratio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ai-ratio-row {
+      border-radius: 14px;
+      border: 1px solid #E7EEF7;
+      background: #FAFBFD;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-ratio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .ai-ratio-name {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .ai-ratio-score {
+      font-weight: 600;
+      color: #475569;
+      font-size: 0.84rem;
+    }
+
+    .ratio-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #FCE7F3;
+      overflow: hidden;
+    }
+
+    .ratio-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--grad-accent);
+      transition: width 0.35s ease;
+    }
+
+    .stats-dash-footer {
+      font-size: 0.84rem;
+      color: #475569;
+      font-weight: 500;
+    }
+
     /* Laptop Keyboard Shortcuts Card */
     .shortcuts-card {
       display: none;
       width: 100%;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.82);
       border-radius: 16px;
       border: 1px solid var(--outline);
       padding: 10px 14px;
@@ -970,7 +1338,7 @@
       margin-right: 4px;
     }
 
-    /* How To Play */
+    /* How To Play (matches How_to_Play reference) */
     .how-header {
       width: 100%;
       margin-bottom: 12px;
@@ -978,16 +1346,17 @@
 
     .how-sub {
       margin: 4px 0 0;
-      font-size: 1rem;
+      font-size: 0.96rem;
       color: var(--on-surface-variant);
     }
 
     .how-demo-card {
       width: 100%;
-      background: var(--surface);
-      border-radius: 22px;
-      border: 1.2px solid var(--outline);
-      padding: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      border: 1px solid rgba(212, 224, 240, 0.95);
+      box-shadow: 0 12px 32px rgba(30, 58, 95, 0.08);
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1002,30 +1371,38 @@
 
     .rule-list {
       width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      border: 1px solid rgba(212, 224, 240, 0.95);
+      box-shadow: 0 12px 32px rgba(30, 58, 95, 0.08);
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .rule-card {
       width: 100%;
-      background: var(--surface);
-      border-radius: 18px;
-      border: 1.2px solid rgba(226, 217, 200, 0.75);
-      padding: 14px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #EEF2F7;
+    }
+
+    .rule-card:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
     }
 
     .rule-badge {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: linear-gradient(180deg, #8E3127 0%, #6A2018 100%);
+      background: var(--grad-accent);
       color: #FFFFFF;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -1033,15 +1410,15 @@
     }
 
     .rule-title {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: #1D3549;
       margin: 0 0 2px;
     }
 
     .rule-body {
       font-size: 0.9rem;
-      color: var(--on-surface);
+      color: #334155;
       margin: 0;
     }
 
@@ -1157,17 +1534,26 @@
       <div class="menu-layout">
         <div class="menu-left">
           <div class="hero-card">
-            <div class="heritage-pill">HERITAGE STRATEGY · D3 ENGINE</div>
-            <h1 class="display-title">12 Soldiers Duel</h1>
-            <p class="hero-sub">Capture by jumping · Outsmart your rival</p>
+            <div class="heritage-pill">Traditional Indian Strategy</div>
+            <div class="brand-lockup">
+              <img class="brand-icon" src="public/assets/aistudio/Glossy_Pastel_Morris_Board_Icon_fbca789f.png" alt="12 Soldiers Duel emblem">
+              <h1 class="display-title">12 Soldiers Duel</h1>
+            </div>
+            <p class="hero-sub">Silk &amp; Sky Edition · Capture by jumping</p>
             <div class="preview-wrap">
               <svg id="previewSvg" viewBox="0 0 440 440" role="img" aria-label="Preview of 5 by 5 game board"></svg>
             </div>
           </div>
 
           <button id="playButton" class="btn-gradient" data-testid="play_button">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <span>Play Game</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Start Game</span>
+          </button>
+
+          <button type="button" id="statsButton" class="btn-view-stats" data-testid="stats_button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--primary)" aria-hidden="true"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+            <span>View Stats</span>
+            <span id="menuStatsSummary" class="btn-view-stats-badge">0 Matches · 0 Wins</span>
           </button>
 
           <div class="row-gap-10">
@@ -1186,73 +1572,82 @@
 
         <div class="menu-right">
           <div class="setup-card">
-            <p class="section-label">Board Size</p>
-            <div class="row-gap-10">
-              <button type="button" id="size5Card" class="choice-card" data-testid="size_5_card">
-                <span class="choice-icon-badge" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg>
-                </span>
-                <span class="flex-1">
-                  <div class="choice-title">5 × 5 Classic</div>
-                  <div class="choice-sub">12 goti each</div>
-                </span>
-              </button>
-              <button type="button" id="size9Card" class="choice-card" data-testid="size_9_card">
-                <span class="choice-icon-badge" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg>
-                </span>
-                <span class="flex-1">
-                  <div class="choice-title">9 × 9 Grand</div>
-                  <div class="choice-sub">36 goti each</div>
-                </span>
-              </button>
+            <div>
+              <h2 class="setup-heading">New Match Setup</h2>
+              <p class="setup-sub">Choose mode, AI level, board variant &amp; player names, then tap Start Game.</p>
             </div>
 
-            <p class="section-label">Game Mode</p>
-            <div class="row-gap-10">
-              <button type="button" id="modeAiCard" class="choice-card" data-testid="mode_ai_card">
-                <span class="choice-icon-badge" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 9V7c0-1.1-.9-2-2-2h-3c0-1.66-1.34-3-3-3S9 3.34 9 5H6c-1.1 0-2 .9-2 2v2c-1.66 0-3 1.34-3 3s1.34 3 3 3v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c1.66 0 3-1.34 3-3s-1.34-3-3-3zM7.5 11.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S9.83 13 9 13s-1.5-.67-1.5-1.5zM16 17H8v-2h8v2zm-1-4c-.83 0-1.5-.67-1.5-1.5S14.17 10 15 10s1.5.67 1.5 1.5S15.83 13 15 13z"/></svg>
-                </span>
-                <span class="flex-1">
-                  <div class="choice-title">Vs Computer</div>
-                  <div class="choice-sub">Smart AI</div>
-                </span>
-              </button>
-              <button type="button" id="modePvpCard" class="choice-card" data-testid="mode_pvp_card">
-                <span class="choice-icon-badge" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                </span>
-                <span class="flex-1">
-                  <div class="choice-title">Pass &amp; Play</div>
-                  <div class="choice-sub">2 Players</div>
-                </span>
-              </button>
+            <div class="seg-track" role="group" aria-label="Game Mode">
+              <button type="button" id="modePvpCard" class="chip-btn" data-testid="mode_pvp_card">2 Players</button>
+              <button type="button" id="modeAiCard" class="chip-btn" data-testid="mode_ai_card">Play vs AI</button>
             </div>
 
             <div id="aiOptionsBox" class="ai-options">
-              <p class="section-label">Your Side</p>
-              <div class="row-gap-8">
-                <button type="button" id="side0Chip" class="chip-btn" data-testid="side_0_chip">Player 1 (1st)</button>
-                <button type="button" id="side1Chip" class="chip-btn" data-testid="side_1_chip">Player 2 (2nd)</button>
+              <div class="inline-controls-row">
+                <span class="inline-label">Level:</span>
+                <div class="seg-track compact-track" role="group" aria-label="Computer Level">
+                  <button type="button" id="diffEasyChip" class="chip-btn" data-testid="diff_easy_chip">Easy</button>
+                  <button type="button" id="diffMediumChip" class="chip-btn" data-testid="diff_medium_chip">Medium</button>
+                  <button type="button" id="diffHighChip" class="chip-btn" data-testid="diff_high_chip">High</button>
+                </div>
+                <button type="button" id="heroSoundBtn" class="sound-pill-btn" aria-label="Toggle Sound">
+                  <span id="heroSoundLabel">Sound ON</span>
+                </button>
               </div>
-              <p class="section-label">Computer Level</p>
-              <div class="row-gap-8">
-                <button type="button" id="diffEasyChip" class="chip-btn" data-testid="diff_easy_chip">Easy</button>
-                <button type="button" id="diffMediumChip" class="chip-btn" data-testid="diff_medium_chip">Medium</button>
-                <button type="button" id="diffHighChip" class="chip-btn" data-testid="diff_high_chip">High AI</button>
+
+              <div class="inline-controls-row">
+                <span class="inline-label">Side:</span>
+                <div class="seg-track compact-track" role="group" aria-label="Your Side">
+                  <button type="button" id="side0Chip" class="chip-btn" data-testid="side_0_chip">Player 1 (1st)</button>
+                  <button type="button" id="side1Chip" class="chip-btn" data-testid="side_1_chip">Player 2 (2nd)</button>
+                </div>
               </div>
+            </div>
+
+            <p class="section-label">Board Variant</p>
+            <div class="row-gap-10">
+              <button type="button" id="size5Card" class="choice-card" data-testid="size_5_card">
+                <span class="choice-icon-badge" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="3" x2="21" y2="21"/><line x1="21" y1="3" x2="3" y2="21"/></svg>
+                </span>
+                <span class="flex-1">
+                  <div class="choice-title">5 × 5 Classic</div>
+                  <div class="choice-sub">12 goti · 180 max</div>
+                </span>
+              </button>
+              <button type="button" id="size9Card" class="choice-card" data-testid="size_9_card">
+                <span class="choice-icon-badge" aria-hidden="true" style="color: #D9468F;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="7.5" x2="21" y2="7.5"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="16.5" x2="21" y2="16.5"/><line x1="7.5" y1="3" x2="7.5" y2="21"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="16.5" y1="3" x2="16.5" y2="21"/></svg>
+                </span>
+                <span class="flex-1">
+                  <div class="choice-title">9 × 9 Grand</div>
+                  <div class="choice-sub">36 goti · 400 max</div>
+                </span>
+              </button>
             </div>
 
             <div class="row-gap-10">
               <div class="field-wrap">
                 <label for="player0NameInput" class="field-label">Player 1 Name</label>
-                <input id="player0NameInput" class="outlined-input" type="text" maxlength="14" data-testid="player0_name_input">
+                <div class="input-pill-box">
+                  <span id="p1InputDot" class="input-goti-dot"></span>
+                  <input id="player0NameInput" class="outlined-input" type="text" maxlength="14" data-testid="player0_name_input">
+                </div>
               </div>
               <div id="player1NameWrap" class="field-wrap hide">
                 <label for="player1NameInput" class="field-label">Player 2 Name</label>
-                <input id="player1NameInput" class="outlined-input" type="text" maxlength="14" data-testid="player1_name_input">
+                <div class="input-pill-box">
+                  <span id="p2InputDot" class="input-goti-dot"></span>
+                  <input id="player1NameInput" class="outlined-input" type="text" maxlength="14" data-testid="player1_name_input">
+                </div>
               </div>
+            </div>
+          </div>
+
+          <div class="setup-card" data-testid="personalize_section">
+            <div>
+              <h2 class="setup-heading">Personalize</h2>
+              <p class="setup-sub">Customize board style, goti colours &amp; preferences.</p>
             </div>
 
             <div id="p1ColorPicker" class="gem-picker-block"></div>
@@ -1307,7 +1702,7 @@
         <div class="game-main">
           <div class="hud-bar">
             <button type="button" id="exitButton" class="icon-btn" aria-label="Back to menu" data-testid="exit_button">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
             </button>
 
             <div id="turnBanner" class="turn-banner">
@@ -1315,35 +1710,65 @@
               <span id="turnBannerText">Player 1's Turn</span>
             </div>
 
-            <button type="button" id="pauseButton" class="icon-btn primary" aria-label="Pause" data-testid="pause_button">
-              <svg id="pauseIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-              <svg id="resumeIcon" class="hide" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-          </div>
-
-          <div id="hintPill" class="hint-pill">Tap one of your goti to begin your move</div>
-
-          <div class="board-box">
-            <svg id="gameBoardSvg" viewBox="0 0 440 440" role="img" aria-label="12 Soldiers Duel interactive game board" data-testid="game_board_canvas"></svg>
-
-            <div id="pausedOverlay" class="board-overlay hide">
-              <h2 class="headline-small" style="color: var(--on-surface);">Game Paused</h2>
-              <div style="height: 16px;"></div>
-              <button type="button" id="resumeOverlayButton" class="btn-gradient compact" data-testid="resume_overlay_button">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                <span>Resume Match</span>
+            <div class="hud-actions">
+              <button type="button" id="gameSoundButton" class="icon-btn primary" aria-label="Mute sound effects" data-testid="game_sound_button">
+                <svg id="gameSoundOnIcon" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                <svg id="gameSoundOffIcon" class="hide" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+              </button>
+              <button type="button" id="pauseButton" class="icon-btn primary" aria-label="Pause" data-testid="pause_button">
+                <svg id="pauseIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                <svg id="resumeIcon" class="hide" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </button>
             </div>
+          </div>
 
-            <div id="endOverlay" class="board-overlay hide">
-              <div class="trophy-badge" aria-hidden="true">
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+          <div class="game-board-panel">
+            <div id="hintPill" class="hint-pill">Tap one of your goti to begin your move</div>
+
+            <div class="board-box">
+              <svg id="gameBoardSvg" viewBox="0 0 440 440" role="img" aria-label="12 Soldiers Duel interactive game board" data-testid="game_board_canvas"></svg>
+
+              <div id="pausedOverlay" class="board-overlay hide">
+                <h2 class="headline-small" style="color: var(--on-surface);">Game Paused</h2>
+                <div style="height: 16px;"></div>
+                <button type="button" id="resumeOverlayButton" class="btn-gradient compact" data-testid="resume_overlay_button">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Resume Match</span>
+                </button>
               </div>
-              <h2 id="endHeadline" class="headline-small" style="color: var(--primary);">Player 1 Wins!</h2>
-              <p id="endReason" style="margin: 6px 0 18px; color: var(--on-surface-variant); font-size: 1rem;">All opponent goti captured</p>
-              <button type="button" id="playAgainButton" class="btn-gradient compact" data-testid="play_again_button">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-                <span>Play Again</span>
+
+              <div id="endOverlay" class="board-overlay hide">
+                <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+                <div class="end-overlay-card">
+                  <div class="trophy-badge" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+                  </div>
+                  <h2 id="endHeadline" class="headline-small" style="color: #1D3549;">Player 1 Wins!</h2>
+                  <p id="endReason" style="margin: 6px 0 18px; color: var(--on-surface-variant); font-size: 0.98rem;">All opponent goti captured</p>
+                  <button type="button" id="playAgainButton" class="btn-gradient compact" data-testid="play_again_button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                    <span>Play Again</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dock-row">
+              <button type="button" id="undoButton" class="dock-btn" data-testid="undo_button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
+                <span class="dock-btn-label">Undo</span>
+              </button>
+              <button type="button" id="restartButton" class="dock-btn" data-testid="restart_button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                <span class="dock-btn-label">Restart</span>
+              </button>
+              <button type="button" id="newGameButton" class="dock-btn primary-dock" data-testid="new_game_button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span class="dock-btn-label">Menu</span>
+              </button>
+              <button type="button" id="hintsButton" class="dock-btn" data-testid="hints_button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+                <span id="hintsButtonLabel" class="dock-btn-label">Hints On</span>
               </button>
             </div>
           </div>
@@ -1396,25 +1821,6 @@
             <svg id="momentumSvg" class="momentum-svg" viewBox="0 0 320 102" role="img" aria-label="Piece count trend chart"></svg>
           </div>
 
-          <div class="dock-row">
-            <button type="button" id="undoButton" class="dock-btn" data-testid="undo_button">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg>
-              <span class="dock-btn-label">Undo</span>
-            </button>
-            <button type="button" id="hintsButton" class="dock-btn" data-testid="hints_button">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
-              <span id="hintsButtonLabel" class="dock-btn-label">Hints On</span>
-            </button>
-            <button type="button" id="restartButton" class="dock-btn" data-testid="restart_button">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-              <span class="dock-btn-label">Restart</span>
-            </button>
-            <button type="button" id="newGameButton" class="dock-btn" data-testid="new_game_button">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-              <span class="dock-btn-label">Menu</span>
-            </button>
-          </div>
-
           <div class="shortcuts-card">
             <strong style="color: var(--primary);">Laptop Shortcuts</strong>
             <div class="shortcuts-grid">
@@ -1429,10 +1835,34 @@
       </div>
     </main>
 
+    <!-- STATISTICS DASHBOARD SCREEN -->
+    <main id="statsScreen" class="screen hide">
+      <div class="stats-dash-card">
+        <div class="stats-dash-header">
+          <h1 class="stats-dash-title">Statistics dashboard</h1>
+          <button type="button" id="resetStatsButton" class="btn-reset-stats" data-testid="reset_stats_button">Reset stats</button>
+        </div>
+
+        <div id="statsGrid" class="stats-dash-grid" data-testid="stats_dashboard_grid"></div>
+
+        <div>
+          <p class="section-label" style="color: #1D3549; margin-bottom: 10px;">vs Computer Win / Loss Ratio</p>
+          <div id="statsAiRatios" class="ai-ratio-list"></div>
+        </div>
+
+        <div id="statsFooter" class="stats-dash-footer">Best streak: 0 · Total play time: 00:00</div>
+
+        <button type="button" id="statsBackButton" class="btn-gradient" data-testid="stats_back_button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+          <span>Back to Menu</span>
+        </button>
+      </div>
+    </main>
+
     <!-- HOW TO PLAY SCREEN -->
     <main id="howToPlayScreen" class="screen hide">
       <div class="how-header">
-        <h1 class="display-title" style="text-align: left; color: var(--primary);">How to Play</h1>
+        <h1 class="display-title" style="text-align: left; color: #1D3549;">How to play</h1>
         <p class="how-sub">Master 12 Soldiers Duel in under a minute</p>
       </div>
 
@@ -1440,9 +1870,11 @@
         <div class="how-demo-card">
           <p class="section-label">Interactive D3 Visual Guide</p>
           <div class="row-gap-8">
-            <button type="button" id="demoStepBtn" class="chip-btn selected">Step</button>
-            <button type="button" id="demoJumpBtn" class="chip-btn">Capture</button>
-            <button type="button" id="demoChainBtn" class="chip-btn">Chain</button>
+            <div class="seg-track" role="group" aria-label="Rule Demo Mode">
+              <button type="button" id="demoStepBtn" class="chip-btn selected">Step</button>
+              <button type="button" id="demoJumpBtn" class="chip-btn">Capture</button>
+              <button type="button" id="demoChainBtn" class="chip-btn">Chain</button>
+            </div>
           </div>
           <div class="how-demo-wrap">
             <svg id="howDemoSvg" viewBox="0 0 440 440" role="img" aria-label="Interactive move and capture demonstration"></svg>
@@ -1459,10 +1891,10 @@
     </main>
   </div>
 
-  <footer style="padding: 12px 16px 20px; text-align: center; font: 500 12px/1.5 system-ui, sans-serif; color: #6B635B; background: #F7F4EE;">
+  <footer style="padding: 12px 16px 20px; text-align: center; font: 500 12px/1.5 system-ui, sans-serif; color: #5B6B7F; background: #FDF0F6;">
     <a href="/privacy-policy.html" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Privacy Policy</a>
     <span aria-hidden="true"> · </span>
-    <span>12 Soldiers Duel</span>
+    <span>12 Soldiers Duel · Progress &amp; stats saved locally.</span>
   </footer>
 
   <div id="snackbar" class="snackbar hide" role="status" aria-live="polite"></div>
@@ -1482,8 +1914,9 @@
       { id: "purple", label: "Plum", shade: "#3B1E57", main: "#643A8C", highlight: "#B48CD6" },
       { id: "black", label: "Onyx", shade: "#12100F", main: "#292624", highlight: "#6E6965" },
       { id: "white", label: "Ivory", shade: "#C7BFB0", main: "#F3EDE2", highlight: "#FFFFFF" },
-      { id: "pink", label: "Rose", shade: "#6E243B", main: "#B34B6B", highlight: "#E39BB0" },
-      { id: "golden", label: "Brass", shade: "#6E5212", main: "#B58E2E", highlight: "#EFE0A8" }
+      { id: "pink", label: "Pink", shade: "#B8336A", main: "#F46AA3", highlight: "#FFC2DF" },
+      { id: "golden", label: "Brass", shade: "#6E5212", main: "#B58E2E", highlight: "#EFE0A8" },
+      { id: "sky_blue", label: "Sky Blue", shade: "#1A62AD", main: "#3EA4F4", highlight: "#A8E0FF" }
     ];
 
     function isLightColor(hex) {
@@ -1495,6 +1928,7 @@
     }
 
     const BOARD_THEMES = [
+      { id: "silk_sky", label: "Silk & Sky", frameTop: "#DCEBFB", frameBottom: "#F9D8E9", boardCenter: "#FFFFFF", boardEdge: "#FDE2F0", line: "#2F6FD8", point: "#FFFFFF" },
       { id: "village", label: "Teakwood", frameTop: "#744926", frameBottom: "#4B2D14", boardCenter: "#E8C99B", boardEdge: "#CF9F64", line: "#4B2D14", point: "#8C582B" },
       { id: "wood", label: "Walnut", frameTop: "#4B2E19", frameBottom: "#2A170A", boardCenter: "#D1A06B", boardEdge: "#A8743E", line: "#2A170A", point: "#6E431E" },
       { id: "royal", label: "Royal Plum", frameTop: "#3D1A5B", frameBottom: "#240D38", boardCenter: "#633987", boardEdge: "#462266", line: "#E5C46D", point: "#E5C46D" },
@@ -1748,39 +2182,120 @@
     };
 
     // =========================================================================
-    // 3. Sound Effects (mirrors SoundEffects.kt)
+    // 3. Web Audio API Sound Effects + Rich Celebratory Win Chime Sequence
     // =========================================================================
     const SoundEffects = {
       ctx: null,
+      ensureContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        this.ctx = this.ctx || new AudioCtx();
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        return this.ctx;
+      },
+      playTone(ctx, freq, startTime, duration, type, peakGain) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.014, duration * 0.2));
+        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      },
+      playWinCelebration(ctx) {
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.85, ctx.currentTime);
+        const filter = ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(5400, ctx.currentTime);
+        filter.connect(master);
+        master.connect(ctx.destination);
+
+        const triggerBell = (freq, startTime, duration, peakGain, detuneCents = 0) => {
+          const oscFund = ctx.createOscillator();
+          const oscHarm = ctx.createOscillator();
+          const gFund = ctx.createGain();
+          const gHarm = ctx.createGain();
+
+          oscFund.type = "triangle";
+          oscFund.frequency.setValueAtTime(freq, startTime);
+          if (detuneCents) oscFund.detune.setValueAtTime(detuneCents, startTime);
+
+          oscHarm.type = "sine";
+          oscHarm.frequency.setValueAtTime(freq * 2, startTime);
+
+          gFund.gain.setValueAtTime(0.0001, startTime);
+          gFund.gain.linearRampToValueAtTime(peakGain, startTime + 0.012);
+          gFund.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+          gHarm.gain.setValueAtTime(0.0001, startTime);
+          gHarm.gain.linearRampToValueAtTime(peakGain * 0.35, startTime + 0.01);
+          gHarm.gain.exponentialRampToValueAtTime(0.0008, startTime + duration * 0.72);
+
+          oscFund.connect(gFund);
+          oscHarm.connect(gHarm);
+          gFund.connect(filter);
+          gHarm.connect(filter);
+
+          oscFund.start(startTime);
+          oscHarm.start(startTime);
+          oscFund.stop(startTime + duration + 0.03);
+          oscHarm.stop(startTime + duration + 0.03);
+        };
+
+        const now = ctx.currentTime;
+        // Ascending celebratory arpeggio: C5 -> E5 -> G5 -> B5 -> C6
+        const arpeggio = [
+          [523.25, 0.00, 0.24, 0.14],
+          [659.25, 0.09, 0.24, 0.14],
+          [783.99, 0.18, 0.26, 0.15],
+          [987.77, 0.27, 0.28, 0.14],
+          [1046.50, 0.37, 0.55, 0.17]
+        ];
+        for (const [freq, offset, dur, gain] of arpeggio) {
+          triggerBell(freq, now + offset, dur, gain, 0);
+        }
+
+        // Shimmering final major-9th resolution chord bloom
+        const chordStart = now + 0.48;
+        const chordNotes = [
+          [523.25, 0.09, -4],
+          [659.25, 0.09, 3],
+          [783.99, 0.10, -3],
+          [1046.50, 0.11, 4],
+          [1567.98, 0.06, 0]
+        ];
+        for (const [freq, gain, detune] of chordNotes) {
+          triggerBell(freq, chordStart, 0.88, gain, detune);
+        }
+      },
       play(cue, enabled) {
         if (!enabled) return;
         try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          this.ctx = this.ctx || new AudioCtx();
-          if (this.ctx.state === "suspended") this.ctx.resume();
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          if (cue === "win") {
+            this.playWinCelebration(ctx);
+            return;
+          }
 
           const patterns = {
-            select: [[520, 0.06, "sine"]],
-            move: [[330, 0.09, "sine"]],
-            capture: [[165, 0.16, "sawtooth"]],
-            win: [[523, 0.11, "sine"], [659, 0.11, "sine"], [784, 0.22, "sine"]],
-            lose: [[300, 0.14, "sine"], [220, 0.26, "sine"]],
-            click: [[440, 0.04, "sine"]]
+            select: [[520, 0.06, "sine", 0.16]],
+            move: [[330, 0.09, "sine", 0.16]],
+            capture: [[165, 0.16, "sawtooth", 0.14]],
+            draw: [[440, 0.12, "triangle", 0.14], [523.25, 0.2, "triangle", 0.14]],
+            lose: [[300, 0.14, "sine", 0.16], [220, 0.26, "sine", 0.16]],
+            click: [[440, 0.04, "sine", 0.14]]
           };
           const tones = patterns[cue] || [];
-          let t = this.ctx.currentTime;
-          for (const [freq, dur, type] of tones) {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, t);
-            gain.gain.setValueAtTime(0.18, t);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(t);
-            osc.stop(t + dur);
+          let t = ctx.currentTime;
+          for (const [freq, dur, type, peak] of tones) {
+            this.playTone(ctx, freq, t, dur, type, peak);
             t += dur;
           }
         } catch (_) {}
@@ -1788,7 +2303,7 @@
     };
 
     // =========================================================================
-    // 4. Settings Repository (mirrors SettingsRepository)
+    // 4. Settings & Persistent Stats Repositories
     // =========================================================================
     const SettingsRepository = {
       KEY: "sherbakri.v1",
@@ -1800,9 +2315,9 @@
           diff: "medium",
           n0: "Player 1",
           n1: "Player 2",
-          c0: 0,
-          c1: 7,
-          theme: "village",
+          c0: 8,
+          c1: 10,
+          theme: "silk_sky",
           snd: true,
           anim: true,
           undo: true,
@@ -1816,8 +2331,8 @@
           if (!raw) return def;
           const json = JSON.parse(raw);
           const size = json.size === 9 ? 9 : 5;
-          const c0 = Number.isInteger(json.c0) ? Math.max(0, Math.min(GOTI_COLORS.length - 1, json.c0)) : 0;
-          let c1 = Number.isInteger(json.c1) ? Math.max(0, Math.min(GOTI_COLORS.length - 1, json.c1)) : 7;
+          const c0 = Number.isInteger(json.c0) ? Math.max(0, Math.min(GOTI_COLORS.length - 1, json.c0)) : 8;
+          let c1 = Number.isInteger(json.c1) ? Math.max(0, Math.min(GOTI_COLORS.length - 1, json.c1)) : 10;
           if (c1 === c0) c1 = (c0 + 1) % GOTI_COLORS.length;
           return {
             size,
@@ -1828,7 +2343,7 @@
             n1: typeof json.n1 === "string" && json.n1.trim() ? json.n1.slice(0, 14) : "Player 2",
             c0,
             c1,
-            theme: getThemeById(json.theme).id,
+            theme: getThemeById(json.theme || "silk_sky").id,
             snd: typeof json.snd === "boolean" ? json.snd : true,
             anim: typeof json.anim === "boolean" ? json.anim : true,
             undo: typeof json.undo === "boolean" ? json.undo : true,
@@ -1844,6 +2359,108 @@
         } catch (_) {}
       }
     };
+
+    const StatsRepository = {
+      KEY: "soldiersduel.stats.v1",
+      defaults() {
+        return {
+          totalGames: 0,
+          totalDurationSeconds: 0,
+          p1Wins: 0,
+          p2Wins: 0,
+          draws: 0,
+          bestWinMoves: null,
+          currentStreak: 0,
+          bestStreak: 0,
+          aiByDiff: {
+            easy: { wins: 0, losses: 0, draws: 0 },
+            medium: { wins: 0, losses: 0, draws: 0 },
+            high: { wins: 0, losses: 0, draws: 0 }
+          }
+        };
+      },
+      load() {
+        const def = this.defaults();
+        try {
+          const raw = localStorage.getItem(this.KEY);
+          if (!raw) return def;
+          const j = JSON.parse(raw);
+          const normDiff = d => ({
+            wins: Number.isInteger(d?.wins) && d.wins >= 0 ? d.wins : 0,
+            losses: Number.isInteger(d?.losses) && d.losses >= 0 ? d.losses : 0,
+            draws: Number.isInteger(d?.draws) && d.draws >= 0 ? d.draws : 0
+          });
+          return {
+            totalGames: Number.isInteger(j.totalGames) && j.totalGames >= 0 ? j.totalGames : 0,
+            totalDurationSeconds: Number.isInteger(j.totalDurationSeconds) && j.totalDurationSeconds >= 0 ? j.totalDurationSeconds : 0,
+            p1Wins: Number.isInteger(j.p1Wins) && j.p1Wins >= 0 ? j.p1Wins : 0,
+            p2Wins: Number.isInteger(j.p2Wins) && j.p2Wins >= 0 ? j.p2Wins : 0,
+            draws: Number.isInteger(j.draws) && j.draws >= 0 ? j.draws : 0,
+            bestWinMoves: Number.isInteger(j.bestWinMoves) && j.bestWinMoves > 0 ? j.bestWinMoves : null,
+            currentStreak: Number.isInteger(j.currentStreak) && j.currentStreak >= 0 ? j.currentStreak : 0,
+            bestStreak: Number.isInteger(j.bestStreak) && j.bestStreak >= 0 ? j.bestStreak : 0,
+            aiByDiff: {
+              easy: normDiff(j.aiByDiff?.easy),
+              medium: normDiff(j.aiByDiff?.medium),
+              high: normDiff(j.aiByDiff?.high)
+            }
+          };
+        } catch (_) {
+          return def;
+        }
+      },
+      save(stats) {
+        try {
+          localStorage.setItem(this.KEY, JSON.stringify(stats));
+        } catch (_) {}
+      },
+      reset() {
+        const fresh = this.defaults();
+        this.save(fresh);
+        return fresh;
+      },
+      recordMatch({ mode, side, diff, winner, moves, durationSeconds }) {
+        const stats = this.load();
+        stats.totalGames += 1;
+        stats.totalDurationSeconds += Math.max(0, Math.round(durationSeconds || 0));
+
+        const isDraw = winner < 0;
+        const p1Won = !isDraw && (mode === "ai" ? winner === side : winner === 0);
+
+        if (isDraw) {
+          stats.draws += 1;
+          stats.currentStreak = 0;
+        } else if (p1Won) {
+          stats.p1Wins += 1;
+          stats.currentStreak += 1;
+          if (stats.currentStreak > stats.bestStreak) {
+            stats.bestStreak = stats.currentStreak;
+          }
+          if (moves > 0 && (stats.bestWinMoves === null || moves < stats.bestWinMoves)) {
+            stats.bestWinMoves = moves;
+          }
+        } else {
+          stats.p2Wins += 1;
+          stats.currentStreak = 0;
+        }
+
+        if (mode === "ai" && stats.aiByDiff[diff]) {
+          if (isDraw) stats.aiByDiff[diff].draws += 1;
+          else if (p1Won) stats.aiByDiff[diff].wins += 1;
+          else stats.aiByDiff[diff].losses += 1;
+        }
+
+        this.save(stats);
+        return stats;
+      }
+    };
+
+    function formatDurationMMSS(totalSec) {
+      const safe = Math.max(0, Math.round(totalSec || 0));
+      const mm = String(Math.floor(safe / 60)).padStart(2, "0");
+      const ss = String(safe % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
 
     function displayName(settings, player) {
       if (settings.mode === "pvp") {
@@ -2289,7 +2906,7 @@
           .attr("class", "grid-y")
           .attr("x1", pad.left).attr("x2", w - pad.right)
           .attr("y1", d => y(d)).attr("y2", d => y(d))
-          .attr("stroke", "#E2D9C8").attr("stroke-dasharray", "3 3");
+          .attr("stroke", "#E2E8F0").attr("stroke-dasharray", "3 3");
 
         svg.selectAll("text.axis-y")
           .data(ticks)
@@ -2298,7 +2915,7 @@
           .attr("y", d => y(d) + 3)
           .attr("text-anchor", "end")
           .attr("font-size", 9)
-          .attr("fill", "#6B635B")
+          .attr("fill", "#64748B")
           .text(d => d);
 
         const line0 = d3.line().x(d => x(d.move)).y(d => y(d.c0)).curve(d3.curveMonotoneX);
@@ -2322,22 +2939,22 @@
           .datum(data)
           .attr("d", line1)
           .attr("fill", "none")
-          .attr("stroke", color1.id === "white" ? "#9A742E" : color1.main)
+          .attr("stroke", color1.id === "white" ? "#64748B" : color1.main)
           .attr("stroke-width", 2.4)
           .attr("stroke-dasharray", color1.id === "white" ? "5 3" : null);
 
         const last = data[data.length - 1];
         svg.append("circle").attr("cx", x(last.move)).attr("cy", y(last.c0)).attr("r", 3.8).attr("fill", color0.main);
-        svg.append("circle").attr("cx", x(last.move)).attr("cy", y(last.c1)).attr("r", 3.8).attr("fill", color1.id === "white" ? "#9A742E" : color1.main);
+        svg.append("circle").attr("cx", x(last.move)).attr("cy", y(last.c1)).attr("r", 3.8).attr("fill", color1.id === "white" ? "#64748B" : color1.main);
 
         svg.append("text")
           .attr("x", pad.left).attr("y", h - 3)
-          .attr("font-size", 9).attr("fill", "#6B635B")
+          .attr("font-size", 9).attr("fill", "#64748B")
           .text("Move 0");
         svg.append("text")
           .attr("x", w - pad.right).attr("y", h - 3)
           .attr("text-anchor", "end")
-          .attr("font-size", 9).attr("fill", "#6B635B")
+          .attr("font-size", 9).attr("fill", "#64748B")
           .text(`Move ${last.move}`);
       }
     };
@@ -2391,6 +3008,7 @@
     const appState = {
       destination: "MENU",
       settings: SettingsRepository.load(),
+      stats: StatsRepository.load(),
       match: null,
       testResults: null,
       isRunningTests: false,
@@ -2445,6 +3063,7 @@
     function startGame() {
       SoundEffects.play("click", appState.settings.snd);
       cancelJobs();
+      celebratedMatchSeq = -1;
       const size = appState.settings.size;
       const initialGame = GameEngine.newState(size);
       const counts = countPieces(initialGame.board);
@@ -2457,6 +3076,7 @@
         pieceHistory: [{ move: 0, c0: counts.c0, c1: counts.c1 }],
         lastMoveSummary: "Match started",
         result: null,
+        statsRecorded: false,
         paused: false,
         elapsedSeconds: 0,
         moveTrail: [],
@@ -2500,6 +3120,28 @@
       appState.destination = "MENU";
       renderUI();
       window.scrollTo(0, 0);
+    }
+
+    function openStats() {
+      SoundEffects.play("click", appState.settings.snd);
+      appState.stats = StatsRepository.load();
+      appState.destination = "STATS";
+      renderUI();
+      window.scrollTo(0, 0);
+    }
+
+    function closeStats() {
+      SoundEffects.play("click", appState.settings.snd);
+      appState.destination = "MENU";
+      renderUI();
+      window.scrollTo(0, 0);
+    }
+
+    function resetStats() {
+      SoundEffects.play("click", appState.settings.snd);
+      appState.stats = StatsRepository.reset();
+      renderUI();
+      showToast("Statistics reset");
     }
 
     function togglePause() {
@@ -2580,9 +3222,25 @@
       const summary = `${displayName(s, mover)}: ${formatCoord(move.from, nextGame.size)} ${moveVerb} ${formatCoord(move.to, nextGame.size)}`;
 
       SoundEffects.play(move.captured >= 0 ? "capture" : "move", s.snd);
+      let nextStatsRecorded = Boolean(m.statsRecorded);
       if (result !== null) {
-        const humanWon = result.winner >= 0 && (s.mode === "pvp" || result.winner === s.side);
-        SoundEffects.play(result.winner < 0 || humanWon ? "win" : "lose", s.snd);
+        if (result.winner < 0) {
+          SoundEffects.play("draw", s.snd);
+        } else {
+          const humanWon = s.mode === "pvp" || result.winner === s.side;
+          SoundEffects.play(humanWon ? "win" : "lose", s.snd);
+        }
+        if (!nextStatsRecorded) {
+          appState.stats = StatsRepository.recordMatch({
+            mode: s.mode,
+            side: s.side,
+            diff: s.diff,
+            winner: result.winner,
+            moves: nextGame.moves,
+            durationSeconds: m.elapsedSeconds
+          });
+          nextStatsRecorded = true;
+        }
       }
 
       appState.match = {
@@ -2594,6 +3252,7 @@
         pieceHistory: nextPieceHistory,
         lastMoveSummary: summary,
         result,
+        statsRecorded: nextStatsRecorded,
         moveTrail: nextTrail,
         trailPlayer: mover,
         lastMoveFrom: move.from,
@@ -2767,6 +3426,19 @@
       if (document.activeElement !== p1Input) p1Input.value = s.n1;
       document.getElementById("player1NameWrap").classList.toggle("hide", s.mode !== "pvp");
 
+      const c0Color = GOTI_COLORS[s.c0];
+      const c1Color = GOTI_COLORS[s.c1];
+      document.getElementById("p1InputDot").style.background = c0Color.main;
+      document.getElementById("p2InputDot").style.background = c1Color.main;
+
+      const heroSoundBtn = document.getElementById("heroSoundBtn");
+      heroSoundBtn.classList.toggle("off", !s.snd);
+      document.getElementById("heroSoundLabel").textContent = s.snd ? "Sound ON" : "Sound OFF";
+
+      const st = appState.stats;
+      document.getElementById("menuStatsSummary").textContent =
+        `${st.totalGames} ${st.totalGames === 1 ? "Match" : "Matches"} · ${st.p1Wins} Wins · Streak ${st.currentStreak}`;
+
       renderGemPicker("p1ColorPicker", "Player 1 Goti Colour", s.c0, s.c1, "p1_color", idx => {
         updateSettings(curr => ({ ...curr, c0: idx }));
       });
@@ -2833,6 +3505,13 @@
         ? `${displayName(s, m.game.turn)}'s Turn`
         : (m.result.winner < 0 ? "Draw" : `${displayName(s, m.result.winner)} Wins!`);
 
+      const gameSoundBtn = document.getElementById("gameSoundButton");
+      gameSoundBtn.classList.toggle("muted", !s.snd);
+      gameSoundBtn.classList.toggle("primary", s.snd);
+      gameSoundBtn.setAttribute("aria-label", s.snd ? "Mute sound effects" : "Unmute sound effects");
+      document.getElementById("gameSoundOnIcon").classList.toggle("hide", !s.snd);
+      document.getElementById("gameSoundOffIcon").classList.toggle("hide", s.snd);
+
       const pauseBtn = document.getElementById("pauseButton");
       pauseBtn.disabled = isOver;
       pauseBtn.setAttribute("aria-label", m.paused ? "Resume" : "Pause");
@@ -2868,15 +3547,22 @@
       document.getElementById("pausedOverlay").classList.toggle("hide", !(m.paused && !isOver));
       const endOv = document.getElementById("endOverlay");
       if (m.result !== null) {
+        const wasHidden = endOv.classList.contains("hide");
         endOv.classList.remove("hide");
+        endOv.classList.toggle("pop-in", s.anim);
         const w = m.result.winner;
         document.getElementById("endHeadline").textContent = w < 0 ? "Match Draw" : `${displayName(s, w)} Wins!`;
         const reason = w < 0
           ? "Draw: move limit reached"
           : (m.game.board.some(x => x === 1 - w) ? "Opponent has no legal move" : "All opponent goti captured");
         document.getElementById("endReason").textContent = reason;
+        if ((wasHidden || celebratedMatchSeq !== m.moveSeq) && w >= 0 && s.anim) {
+          celebratedMatchSeq = m.moveSeq;
+          launchConfettiBurst();
+        }
       } else {
         endOv.classList.add("hide");
+        endOv.classList.remove("pop-in");
       }
 
       document.getElementById("statMoves").textContent = String(m.game.moves);
@@ -2974,16 +3660,71 @@
       renderHowDemo();
     }
 
+    function renderStats() {
+      const st = appState.stats;
+      const s = appState.settings;
+      const avgSec = st.totalGames > 0 ? Math.round(st.totalDurationSeconds / st.totalGames) : 0;
+      const p1Label = (s.n0.trim() || "Player 1").toUpperCase();
+      const oppLabel = s.mode === "ai" ? "OPPONENT / AI" : (s.n1.trim() || "Player 2").toUpperCase();
+
+      const tiles = [
+        { label: "TOTAL GAMES PLAYED", value: String(st.totalGames), cls: "blue" },
+        { label: "AVG MATCH DURATION", value: formatDurationMMSS(avgSec), cls: "rose" },
+        { label: `${p1Label} WINS`, value: String(st.p1Wins), cls: "blue" },
+        { label: `${oppLabel} WINS`, value: String(st.p2Wins), cls: "rose" },
+        { label: "BEST WIN (MOVES)", value: st.bestWinMoves !== null ? String(st.bestWinMoves) : "—", cls: "blue" },
+        { label: "WIN STREAK", value: String(st.currentStreak), cls: "rose" }
+      ];
+
+      document.getElementById("statsGrid").innerHTML = tiles.map(t => `
+        <div class="dash-tile">
+          <div class="dash-tile-label">${t.label}</div>
+          <div class="dash-tile-value ${t.cls}">${t.value}</div>
+        </div>
+      `).join("");
+
+      const levels = [
+        { key: "easy", label: "Easy Level" },
+        { key: "medium", label: "Medium Level" },
+        { key: "high", label: "High Level" }
+      ];
+
+      document.getElementById("statsAiRatios").innerHTML = levels.map(lvl => {
+        const rec = st.aiByDiff[lvl.key] || { wins: 0, losses: 0, draws: 0 };
+        const decided = rec.wins + rec.losses;
+        const pct = decided > 0 ? Math.round((rec.wins / decided) * 100) : 0;
+        const scoreText = decided > 0
+          ? `${rec.wins}W · ${rec.losses}L · ${rec.wins}:${rec.losses} (${pct}%)`
+          : `${rec.wins}W · ${rec.losses}L (—)`;
+        return `
+          <div class="ai-ratio-row">
+            <div class="ai-ratio-top">
+              <span class="ai-ratio-name">${lvl.label}</span>
+              <span class="ai-ratio-score">${scoreText}</span>
+            </div>
+            <div class="ratio-track">
+              <div class="ratio-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("statsFooter").textContent =
+        `Best streak: ${st.bestStreak} · Draws: ${st.draws} · Total play time: ${formatDurationMMSS(st.totalDurationSeconds)}`;
+    }
+
     function renderUI() {
       const shell = document.getElementById("appShell");
       shell.className = "app-shell " + (
         appState.destination === "GAME" ? "screen-game" :
         appState.destination === "HOW_TO_PLAY" ? "screen-how" :
+        appState.destination === "STATS" ? "screen-stats" :
         "screen-menu"
       ) + (appState.settings.anim ? "" : " no-anim");
 
       document.getElementById("menuScreen").classList.toggle("hide", appState.destination !== "MENU");
       document.getElementById("gameScreen").classList.toggle("hide", appState.destination !== "GAME");
+      document.getElementById("statsScreen").classList.toggle("hide", appState.destination !== "STATS");
       document.getElementById("howToPlayScreen").classList.toggle("hide", appState.destination !== "HOW_TO_PLAY");
 
       if (appState.destination === "MENU") {
@@ -2991,6 +3732,8 @@
       } else if (appState.destination === "GAME") {
         renderGameHud();
         renderGameBoard();
+      } else if (appState.destination === "STATS") {
+        renderStats();
       } else if (appState.destination === "HOW_TO_PLAY") {
         renderHowToPlay();
       }
@@ -3187,8 +3930,8 @@
         }
 
         // --- App, Settings, D3 & Responsive CUJ Tests ---
-        test("settings: 10 goti colours and 8 board themes configured", () =>
-          GOTI_COLORS.length === 10 && BOARD_THEMES.length === 8 && RULES.length === 7
+        test("settings: 11 goti colours and 9 board themes configured", () =>
+          GOTI_COLORS.length === 11 && BOARD_THEMES.length === 9 && RULES.length === 7
         );
 
         test("settings: prevents both players sharing the same colour", () => {
@@ -3214,7 +3957,7 @@
           Boolean(document.getElementById("gameBoardSvg")) &&
           Boolean(document.getElementById("momentumSvg")) &&
           Boolean(document.getElementById("howDemoSvg")) &&
-          document.title.includes("12 Soldiers Duel")
+          document.title.includes("Soldiers Duel")
         );
 
         test("cuj: tap selects goti, updates momentum history, executes move, and undoes", () => {
@@ -3307,6 +4050,36 @@
           return blockedWhilePaused && worksAfterResume;
         });
 
+        test("stats: records wins, draws, AI difficulty ratios, streaks & resets cleanly", () => {
+          const prevStats = StatsRepository.load();
+          StatsRepository.reset();
+          let st = StatsRepository.recordMatch({
+            mode: "ai", side: 0, diff: "high", winner: 0, moves: 28, durationSeconds: 95
+          });
+          const afterWinOk = st.totalGames === 1 && st.p1Wins === 1 && st.currentStreak === 1 &&
+            st.bestWinMoves === 28 && st.aiByDiff.high.wins === 1;
+          st = StatsRepository.recordMatch({
+            mode: "ai", side: 0, diff: "high", winner: 1, moves: 34, durationSeconds: 105
+          });
+          const afterLossOk = st.totalGames === 2 && st.p2Wins === 1 && st.currentStreak === 0 &&
+            st.bestStreak === 1 && st.aiByDiff.high.losses === 1;
+          st = StatsRepository.recordMatch({
+            mode: "pvp", side: 0, diff: "medium", winner: -1, moves: 180, durationSeconds: 300
+          });
+          const afterDrawOk = st.totalGames === 3 && st.draws === 1 && st.totalDurationSeconds === 500;
+          const resetSt = StatsRepository.reset();
+          const resetOk = resetSt.totalGames === 0 && resetSt.bestWinMoves === null;
+          StatsRepository.save(prevStats);
+          appState.stats = prevStats;
+          return afterWinOk && afterLossOk && afterDrawOk && resetOk;
+        });
+
+        test("audio: Web Audio API celebratory win chime runs safely without errors", () => {
+          SoundEffects.play("win", true);
+          SoundEffects.play("draw", true);
+          return typeof SoundEffects.playWinCelebration === "function";
+        });
+
         return results;
       }
     };
@@ -3346,6 +4119,7 @@
       updateSettings(s => ({ ...s, n1: val }));
     });
 
+    document.getElementById("heroSoundBtn").addEventListener("click", () => updateSettings(s => ({ ...s, snd: !s.snd })));
     document.getElementById("soundSwitch").addEventListener("click", () => updateSettings(s => ({ ...s, snd: !s.snd })));
     document.getElementById("animationsSwitch").addEventListener("click", () => updateSettings(s => ({ ...s, anim: !s.anim })));
     document.getElementById("undoSwitch").addEventListener("click", () => updateSettings(s => ({ ...s, undo: !s.undo })));
@@ -3353,15 +4127,99 @@
 
     document.getElementById("howToPlayButton").addEventListener("click", openHowToPlay);
     document.getElementById("howBackButton").addEventListener("click", closeHowToPlay);
+    document.getElementById("statsButton").addEventListener("click", openStats);
+    document.getElementById("statsBackButton").addEventListener("click", closeStats);
+    document.getElementById("resetStatsButton").addEventListener("click", resetStats);
     document.getElementById("runTestsButton").addEventListener("click", runSelfTests);
 
     document.getElementById("demoStepBtn").addEventListener("click", () => { appState.howDemoMode = "step"; renderHowDemo(); });
     document.getElementById("demoJumpBtn").addEventListener("click", () => { appState.howDemoMode = "jump"; renderHowDemo(); });
     document.getElementById("demoChainBtn").addEventListener("click", () => { appState.howDemoMode = "chain"; renderHowDemo(); });
 
+    let celebratedMatchSeq = -1;
+    let confettiAnimId = null;
+
+    function launchConfettiBurst() {
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas || typeof canvas.getContext !== "function") return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      const width = canvas.clientWidth || 360;
+      const height = canvas.clientHeight || 360;
+      canvas.width = width;
+      canvas.height = height;
+
+      const palette = ["#EC4899", "#3B82F6", "#F59E0B", "#10B981", "#8B5CF6", "#F472B6", "#60A5FA"];
+      const originX = width * 0.5;
+      const originY = height * 0.34;
+      const particles = Array.from({ length: 40 }, (_, i) => {
+        const angle = (i / 40) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+        const speed = 2.6 + Math.random() * 3.8;
+        return {
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22,
+          shape: i % 3,
+          color: palette[i % palette.length]
+        };
+      });
+
+      const start = performance.now();
+      const duration = 1850;
+      const step = now => {
+        const elapsed = now - start;
+        const progress = Math.min(1, elapsed / duration);
+        ctx.clearRect(0, 0, width, height);
+        const alpha = progress < 0.7 ? 0.92 : Math.max(0, ((1 - progress) / 0.3) * 0.92);
+
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.975;
+          p.vy = p.vy * 0.975 + 0.14;
+          p.rot += p.vRot;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === 0) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 1) {
+            ctx.fillRect(-p.size * 0.65, -p.size * 0.28, p.size * 1.3, p.size * 0.56);
+          } else {
+            ctx.fillRect(-p.size * 0.42, -p.size * 0.42, p.size * 0.84, p.size * 0.84);
+          }
+          ctx.restore();
+        }
+
+        if (progress < 1) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, width, height);
+          confettiAnimId = null;
+        }
+      };
+      confettiAnimId = requestAnimationFrame(step);
+    }
+
     // Game controls
     document.getElementById("exitButton").addEventListener("click", leaveGame);
     document.getElementById("newGameButton").addEventListener("click", leaveGame);
+    document.getElementById("gameSoundButton").addEventListener("click", () => {
+      const next = !appState.settings.snd;
+      updateSettings(s => ({ ...s, snd: next }));
+      if (next) SoundEffects.play("click", true);
+    });
     document.getElementById("pauseButton").addEventListener("click", togglePause);
     document.getElementById("resumeOverlayButton").addEventListener("click", togglePause);
     document.getElementById("undoButton").addEventListener("click", undo);
@@ -3376,6 +4234,7 @@
       if (e.key === "Escape" && appState.destination !== "MENU") {
         if (appState.destination === "GAME") leaveGame();
         else if (appState.destination === "HOW_TO_PLAY") closeHowToPlay();
+        else if (appState.destination === "STATS") closeStats();
         return;
       }
 
@@ -3399,6 +4258,8 @@
       MinimaxAi,
       SelfTestRunner,
       SettingsRepository,
+      StatsRepository,
+      SoundEffects,
       D3BoardRenderer,
       getState: () => appState
     };

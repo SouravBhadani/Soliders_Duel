@@ -148,25 +148,25 @@ fun GameBoardCanvas(
       for (dest in match.destinations) {
         val p = layout.point(dest)
         drawCircle(
-          color = Color(0xFF10B981).copy(alpha = 0.24f * destAlpha),
+          color = Color(0xFF10B981).copy(alpha = 0.28f * destAlpha),
           radius = layout.destRadius * 1.45f,
           center = p,
         )
         drawCircle(
-          color = Color(0xFF1F7A4C).copy(alpha = destAlpha),
+          color = Color(0xFF34D399).copy(alpha = destAlpha),
           radius = layout.destRadius,
           center = p,
         )
         drawCircle(
-          color = Color(0xFFECFDF5).copy(alpha = 0.9f * destAlpha),
-          radius = layout.destRadius * 0.42f,
+          color = Color(0xFFECFDF5).copy(alpha = 0.95f * destAlpha),
+          radius = layout.destRadius * 0.45f,
           center = p,
         )
         drawCircle(
-          color = Color(0xFF064E3B).copy(alpha = destAlpha),
+          color = Color(0xFF059669).copy(alpha = destAlpha),
           radius = layout.destRadius,
-          center = p,
           style = Stroke(width = 2.4f * layout.scale),
+          center = p,
         )
       }
     }
@@ -415,7 +415,7 @@ private fun DrawScope.drawGoti(
 private fun DrawScope.drawMoveTrail(trail: List<Move>, layout: BoardLayout) {
   val u = layout.totalPx / 440f
   val kw = max(0.55f, layout.scale / u) * u
-  val gold = Color(0xFFFFB300)
+  val lightGreen = Color(0xFF34D399)
   val red = Color(0xFFFF2D2D)
 
   for (m in trail) {
@@ -454,7 +454,7 @@ private fun DrawScope.drawMoveTrail(trail: List<Move>, layout: BoardLayout) {
         ),
     )
     drawCircle(
-      color = gold,
+      color = lightGreen,
       radius = 20f * layout.scale,
       center = a,
       style =
@@ -472,7 +472,7 @@ private fun DrawScope.drawMoveTrail(trail: List<Move>, layout: BoardLayout) {
       style = Stroke(width = 8f * kw),
     )
     drawCircle(
-      color = gold,
+      color = lightGreen,
       radius = 33f * layout.scale,
       center = b,
       style = Stroke(width = 4.5f * kw),
@@ -485,8 +485,8 @@ private fun DrawScope.drawMoveTrail(trail: List<Move>, layout: BoardLayout) {
       color = Color.Black,
       style = Stroke(width = 5f * kw, join = StrokeJoin.Round),
     )
-    drawLine(gold, start, base, strokeWidth = 5f * kw, cap = StrokeCap.Round)
-    drawPath(arrowHead, color = gold)
+    drawLine(lightGreen, start, base, strokeWidth = 5f * kw, cap = StrokeCap.Round)
+    drawPath(arrowHead, color = lightGreen)
 
     // Capture X mark
     if (m.captured >= 0) {

@@ -5,25 +5,25 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val LightLuxuryColorScheme =
+private val SilkSkyColorScheme =
   lightColorScheme(
-    primary = VenetianMahogany,
+    primary = SkyRoyalBlue,
     onPrimary = Color.White,
-    primaryContainer = MahoganyTint,
-    onPrimaryContainer = DeepOxblood,
-    secondary = AntiqueBrass,
+    primaryContainer = SkyTintContainer,
+    onPrimaryContainer = DeepSkyNavy,
+    secondary = SilkRosePink,
     onSecondary = Color.White,
-    secondaryContainer = ChampagneWash,
-    onSecondaryContainer = CharcoalEspresso,
-    tertiary = SoftGoldHairline,
-    onTertiary = CharcoalEspresso,
-    background = AlabasterBackground,
-    onBackground = CharcoalEspresso,
-    surface = PorcelainSurface,
-    onSurface = CharcoalEspresso,
-    surfaceVariant = SandstoneSurfaceVariant,
-    onSurfaceVariant = WarmStoneMuted,
-    outline = SoftGoldHairline,
+    secondaryContainer = SilkPinkContainer,
+    onSecondaryContainer = SlateInk,
+    tertiary = RoseOutline,
+    onTertiary = SlateInk,
+    background = SilkBackground,
+    onBackground = SlateInk,
+    surface = SilkSurface,
+    onSurface = SlateInk,
+    surfaceVariant = SilkSurfaceVariant,
+    onSurfaceVariant = SlateMuted,
+    outline = SkyOutline,
   )
 
 @Composable
@@ -31,7 +31,7 @@ fun SoldiersDuelTheme(
   content: @Composable () -> Unit,
 ) {
   MaterialTheme(
-    colorScheme = LightLuxuryColorScheme,
+    colorScheme = SilkSkyColorScheme,
     typography = Typography,
     content = content,
   )

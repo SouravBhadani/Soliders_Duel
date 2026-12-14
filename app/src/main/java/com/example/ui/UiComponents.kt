@@ -8,6 +8,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,6 +47,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.game.BoardTheme
 import com.example.game.GotiColor
+import com.example.ui.theme.RoseOutline
+import com.example.ui.theme.SilkPastelWashBrush
+import com.example.ui.theme.SilkSkyAccentBrush
+import com.example.ui.theme.SkyOutline
 
 @Composable
 fun GotiGemDot(
@@ -65,7 +71,7 @@ fun GotiGemDot(
         )
         .border(
           width = if (selected) 2.5.dp else 1.2.dp,
-          color = if (selected) Color(0xFFB58E2E) else Color.Black.copy(alpha = 0.25f),
+          color = if (selected) Color(0xFF3898EC) else Color.Black.copy(alpha = 0.22f),
           shape = CircleShape,
         ),
     contentAlignment = Alignment.Center,
@@ -74,13 +80,14 @@ fun GotiGemDot(
       Icon(
         imageVector = Icons.Filled.Check,
         contentDescription = "Selected",
-        tint = if (color.isLight) Color(0xFF1F1209) else Color.White,
+        tint = if (color.isLight) Color(0xFF1E293B) else Color.White,
         modifier = Modifier.size(size * 0.55f),
       )
     }
   }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GotiGemPickerRow(
   label: String,
@@ -110,9 +117,10 @@ fun GotiGemPickerRow(
       }
     }
 
-    Row(
+    FlowRow(
       modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.SpaceBetween,
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
       GotiColor.entries.forEach { gem ->
         val isSelected = gem == selected
@@ -120,7 +128,7 @@ fun GotiGemPickerRow(
         Box(
           modifier =
             Modifier
-              .size(32.dp)
+              .size(34.dp)
               .clip(CircleShape)
               .clickable(enabled = !isBlocked) { onSelect(gem) }
               .padding(2.dp)
@@ -138,7 +146,7 @@ fun GotiGemPickerRow(
                 Modifier
                   .size(24.dp)
                   .clip(CircleShape)
-                  .background(Color.Black.copy(alpha = 0.45f)),
+                  .background(Color.Black.copy(alpha = 0.42f)),
             )
           }
         }
@@ -155,7 +163,7 @@ fun BoardThemeCard(
 ) {
   val borderColor by
     animateColorAsState(
-      targetValue = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+      targetValue = if (selected) Color(0xFF3898EC) else SkyOutline,
       label = "themeBorder",
     )
   Surface(
@@ -167,9 +175,9 @@ fun BoardThemeCard(
         .clickable(onClick = onClick)
         .testTag("theme_card_${theme.id}"),
     shape = RoundedCornerShape(16.dp),
-    color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
-    border = BorderStroke(if (selected) 2.5.dp else 1.dp, borderColor),
-    tonalElevation = if (selected) 4.dp else 1.dp,
+    color = if (selected) Color(0xFFF0F6FF) else Color.White,
+    border = BorderStroke(if (selected) 2.2.dp else 1.2.dp, borderColor),
+    tonalElevation = if (selected) 2.dp else 0.dp,
   ) {
     Column(
       modifier = Modifier.padding(8.dp),
@@ -227,18 +235,9 @@ fun ChoiceCard(
   modifier: Modifier = Modifier,
   testTag: String,
 ) {
-  val containerColor by
-    animateColorAsState(
-      targetValue =
-        if (selected) MaterialTheme.colorScheme.primaryContainer
-        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-      label = "choiceContainer",
-    )
   val borderColor by
     animateColorAsState(
-      targetValue =
-        if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+      targetValue = if (selected) Color(0xFF3898EC) else SkyOutline,
       label = "choiceBorder",
     )
 
@@ -250,30 +249,34 @@ fun ChoiceCard(
         .clickable(onClick = onClick)
         .testTag(testTag),
     shape = RoundedCornerShape(16.dp),
-    color = containerColor,
-    border = BorderStroke(if (selected) 2.dp else 1.dp, borderColor),
+    color = Color.Transparent,
+    border = BorderStroke(if (selected) 2.dp else 1.2.dp, borderColor),
   ) {
     Row(
-      modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+      modifier =
+        Modifier
+          .background(
+            if (selected) Brush.linearGradient(listOf(Color(0xFFF0F6FF), Color(0xFFFDF2F8)))
+            else Brush.linearGradient(listOf(Color.White, Color.White))
+          )
+          .padding(horizontal = 12.dp, vertical = 11.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
       Box(
         modifier =
           Modifier
-            .size(34.dp)
-            .clip(CircleShape)
-            .background(
-              if (selected) MaterialTheme.colorScheme.primary
-              else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f)
-            ),
+            .size(36.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(Color.White)
+            .border(1.dp, if (selected) Color(0xFF93C5FD) else SkyOutline, RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = icon,
           contentDescription = null,
-          tint = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-          modifier = Modifier.size(18.dp),
+          tint = if (selected) Color(0xFF2563EB) else Color(0xFF4A86C5),
+          modifier = Modifier.size(19.dp),
         )
       }
       Column(modifier = Modifier.weight(1f)) {
@@ -305,40 +308,32 @@ fun SegmentedChipButton(
   modifier: Modifier = Modifier,
   testTag: String,
 ) {
-  val bg by
-    animateColorAsState(
-      targetValue =
-        if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f),
-      label = "chipBg",
-    )
-  val fg by
-    animateColorAsState(
-      targetValue =
-        if (selected) MaterialTheme.colorScheme.onPrimary
-        else MaterialTheme.colorScheme.onSurface,
-      label = "chipFg",
-    )
-
   Surface(
     modifier =
       modifier
-        .heightIn(min = 44.dp)
-        .clip(RoundedCornerShape(12.dp))
+        .heightIn(min = 42.dp)
+        .clip(CircleShape)
         .clickable(onClick = onClick)
         .testTag(testTag),
-    shape = RoundedCornerShape(12.dp),
-    color = bg,
-    border =
-      if (selected) null
-      else BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+    shape = CircleShape,
+    color = Color.Transparent,
+    shadowElevation = if (selected) 2.dp else 0.dp,
   ) {
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
+    Box(
+      contentAlignment = Alignment.Center,
+      modifier =
+        Modifier
+          .then(
+            if (selected) Modifier.background(SilkSkyAccentBrush)
+            else Modifier.background(Color.Transparent)
+          )
+          .padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
       Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
-        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-        color = fg,
+        fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+        color = if (selected) Color.White else Color(0xFF475569),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -355,18 +350,9 @@ fun PreferenceToggleTile(
   modifier: Modifier = Modifier,
   testTag: String,
 ) {
-  val bg by
-    animateColorAsState(
-      targetValue =
-        if (checked) MaterialTheme.colorScheme.secondaryContainer
-        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-      label = "prefBg",
-    )
   val border by
     animateColorAsState(
-      targetValue =
-        if (checked) MaterialTheme.colorScheme.secondary
-        else MaterialTheme.colorScheme.outline.copy(alpha = 0.35f),
+      targetValue = if (checked) Color(0xFFC7D9F3) else SkyOutline,
       label = "prefBorder",
     )
 
@@ -378,11 +364,17 @@ fun PreferenceToggleTile(
         .clickable(onClick = onToggle)
         .testTag(testTag),
     shape = RoundedCornerShape(14.dp),
-    color = bg,
+    color = Color.Transparent,
     border = BorderStroke(1.2.dp, border),
   ) {
     Row(
-      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+      modifier =
+        Modifier
+          .background(
+            if (checked) SilkPastelWashBrush
+            else Brush.horizontalGradient(listOf(Color(0xFFF8FAFC), Color(0xFFF8FAFC)))
+          )
+          .padding(horizontal = 12.dp, vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -432,17 +424,9 @@ fun GradientPlayButton(
       modifier
         .fillMaxWidth()
         .heightIn(min = 54.dp)
-        .shadow(6.dp, CircleShape, ambientColor = Color(0xFF5A1B15), spotColor = Color(0xFF5A1B15))
+        .shadow(8.dp, CircleShape, ambientColor = Color(0xFF5B9DF9), spotColor = Color(0xFFEB6B9D))
         .clip(CircleShape)
-        .background(
-          Brush.verticalGradient(
-            listOf(
-              Color(0xFF8E3127),
-              Color(0xFF6A2018),
-            )
-          )
-        )
-        .border(1.dp, Color(0xFFC8A96A).copy(alpha = 0.45f), CircleShape)
+        .background(SilkSkyAccentBrush)
         .testTag(testTag),
   ) {
     Row(
@@ -452,7 +436,66 @@ fun GradientPlayButton(
     ) {
       Icon(icon, contentDescription = null, tint = Color.White)
       Spacer(modifier = Modifier.width(8.dp))
-      Text(text, style = MaterialTheme.typography.titleMedium, color = Color.White, fontWeight = FontWeight.ExtraBold)
+      Text(text, style = MaterialTheme.typography.titleMedium, color = Color.White, fontWeight = FontWeight.Bold)
+    }
+  }
+}
+
+@Composable
+fun PastelActionButton(
+  text: String,
+  icon: ImageVector,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+  testTag: String,
+  trailingBadge: String? = null,
+) {
+  Button(
+    onClick = onClick,
+    shape = CircleShape,
+    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color(0xFF1E293B)),
+    border = BorderStroke(1.2.dp, RoseOutline),
+    contentPadding = PaddingValues(0.dp),
+    modifier =
+      modifier
+        .fillMaxWidth()
+        .heightIn(min = 50.dp)
+        .clip(CircleShape)
+        .background(SilkPastelWashBrush)
+        .testTag(testTag),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.Center,
+    ) {
+      Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
+      Spacer(modifier = Modifier.width(8.dp))
+      Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFF1E293B),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+      if (!trailingBadge.isNullOrBlank()) {
+        Spacer(modifier = Modifier.width(8.dp))
+        Surface(
+          shape = CircleShape,
+          color = Color.White,
+          border = BorderStroke(1.dp, SkyOutline),
+        ) {
+          Text(
+            text = trailingBadge,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(horizontal = 9.dp, vertical = 2.dp),
+            maxLines = 1,
+          )
+        }
+      }
     }
   }
 }

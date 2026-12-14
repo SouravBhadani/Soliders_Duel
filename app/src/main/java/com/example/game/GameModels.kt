@@ -5,8 +5,8 @@ import androidx.compose.ui.graphics.Color
 import org.json.JSONObject
 
 enum class GameMode(val id: String, val label: String) {
-  PVP("pvp", "Player vs Player"),
-  AI("ai", "Player vs Computer");
+  PVP("pvp", "2 Players"),
+  AI("ai", "Play vs AI");
 
   companion object {
     fun fromId(id: String): GameMode = entries.firstOrNull { it.id == id } ?: AI
@@ -37,8 +37,9 @@ enum class GotiColor(
   PURPLE("Plum", Color(0xFF3B1E57), Color(0xFF643A8C), Color(0xFFB48CD6)),
   BLACK("Onyx", Color(0xFF12100F), Color(0xFF292624), Color(0xFF6E6965)),
   WHITE("Ivory", Color(0xFFC7BFB0), Color(0xFFF3EDE2), Color(0xFFFFFFFF)),
-  PINK("Rose", Color(0xFF6E243B), Color(0xFFB34B6B), Color(0xFFE39BB0)),
-  GOLDEN("Brass", Color(0xFF6E5212), Color(0xFFB58E2E), Color(0xFFEFE0A8));
+  PINK("Pink", Color(0xFFB8336A), Color(0xFFF46AA3), Color(0xFFFFC2DF)),
+  GOLDEN("Brass", Color(0xFF6E5212), Color(0xFFB58E2E), Color(0xFFEFE0A8)),
+  SKY_BLUE("Sky Blue", Color(0xFF1A62AD), Color(0xFF3EA4F4), Color(0xFFA8E0FF));
 
   val isLight: Boolean
     get() =
@@ -55,6 +56,16 @@ enum class BoardTheme(
   val line: Color,
   val point: Color,
 ) {
+  SILK_SKY(
+    id = "silk_sky",
+    label = "Silk & Sky",
+    frameTop = Color(0xFFDCEBFB),
+    frameBottom = Color(0xFFF9D8E9),
+    boardCenter = Color(0xFFFFFFFF),
+    boardEdge = Color(0xFFFDE2F0),
+    line = Color(0xFF2F6FD8),
+    point = Color(0xFFFFFFFF),
+  ),
   VILLAGE(
     id = "village",
     label = "Teakwood",
@@ -137,7 +148,7 @@ enum class BoardTheme(
   );
 
   companion object {
-    fun fromId(id: String): BoardTheme = entries.firstOrNull { it.id == id } ?: VILLAGE
+    fun fromId(id: String): BoardTheme = entries.firstOrNull { it.id == id } ?: SILK_SKY
   }
 }
 
@@ -148,19 +159,19 @@ data class GameSettings(
   val difficulty: Difficulty = Difficulty.MEDIUM,
   val player0Name: String = "Player 1",
   val player1Name: String = "Player 2",
-  val color0Index: Int = 0,
-  val color1Index: Int = 7,
-  val theme: BoardTheme = BoardTheme.VILLAGE,
+  val color0Index: Int = GotiColor.PINK.ordinal,
+  val color1Index: Int = GotiColor.SKY_BLUE.ordinal,
+  val theme: BoardTheme = BoardTheme.SILK_SKY,
   val soundEnabled: Boolean = true,
   val animationsEnabled: Boolean = true,
   val undoEnabled: Boolean = true,
   val hintsEnabled: Boolean = true,
 ) {
   val color0: GotiColor
-    get() = GotiColor.entries.getOrElse(color0Index) { GotiColor.RED }
+    get() = GotiColor.entries.getOrElse(color0Index) { GotiColor.PINK }
 
   val color1: GotiColor
-    get() = GotiColor.entries.getOrElse(color1Index) { GotiColor.WHITE }
+    get() = GotiColor.entries.getOrElse(color1Index) { GotiColor.SKY_BLUE }
 
   fun displayName(player: Int): String =
     when (mode) {
@@ -177,8 +188,8 @@ class SettingsRepository(context: Context) {
     return try {
       val json = JSONObject(raw)
       val size = if (json.optInt("size", 5) == 9) 9 else 5
-      val c0 = json.optInt("c0", 0).coerceIn(0, GotiColor.entries.lastIndex)
-      var c1 = json.optInt("c1", 7).coerceIn(0, GotiColor.entries.lastIndex)
+      val c0 = json.optInt("c0", GotiColor.PINK.ordinal).coerceIn(0, GotiColor.entries.lastIndex)
+      var c1 = json.optInt("c1", GotiColor.SKY_BLUE.ordinal).coerceIn(0, GotiColor.entries.lastIndex)
       if (c1 == c0) c1 = (c0 + 1) % GotiColor.entries.size
       GameSettings(
         size = size,
@@ -189,7 +200,7 @@ class SettingsRepository(context: Context) {
         player1Name = json.optString("n1", "Player 2").ifBlank { "Player 2" },
         color0Index = c0,
         color1Index = c1,
-        theme = BoardTheme.fromId(json.optString("theme", "village")),
+        theme = BoardTheme.fromId(json.optString("theme", BoardTheme.SILK_SKY.id)),
         soundEnabled = json.optBoolean("snd", true),
         animationsEnabled = json.optBoolean("anim", true),
         undoEnabled = json.optBoolean("undo", true),

@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">12 Soldiers</string>
-    <string name="game_board_description">12 Soldiers Duel interactive board game</string>
+    <string name="app_name">Soldiers Duel</string>
+    <string name="game_board_description">Soldiers Duel interactive board game</string>
 </resources>

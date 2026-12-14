@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,10 +29,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.ui.theme.DeepSkyNavy
+import com.example.ui.theme.SilkBackdropBrush
+import com.example.ui.theme.SilkSkyAccentBrush
+import com.example.ui.theme.SkyOutline
 
 @Composable
 fun HowToPlayScreen(onBack: () -> Unit) {
@@ -60,7 +64,11 @@ fun HowToPlayScreen(onBack: () -> Unit) {
           "Chain Jumps",
           "If the same goti can jump again, it must. One turn can capture several goti, but you can’t switch to another goti mid-chain.",
         ),
-        Triple("6", "Lines & Draw", "Move and jump only along the drawn lines (diagonals exist only where drawn). After 180 moves (400 on 9×9) with no winner, the game is a draw."),
+        Triple(
+          "6",
+          "Lines & Draw",
+          "Move and jump only along the drawn lines (diagonals exist only where drawn). After 180 moves (400 on 9×9) with no winner, the game is a draw.",
+        ),
         Triple(
           "★",
           "Pro Tips",
@@ -73,14 +81,7 @@ fun HowToPlayScreen(onBack: () -> Unit) {
     modifier =
       Modifier
         .fillMaxSize()
-        .background(
-          Brush.verticalGradient(
-            listOf(
-              MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
-              MaterialTheme.colorScheme.background,
-            )
-          )
-        ),
+        .background(SilkBackdropBrush),
     contentAlignment = Alignment.TopCenter,
   ) {
     Column(
@@ -90,77 +91,84 @@ fun HowToPlayScreen(onBack: () -> Unit) {
           .widthIn(max = 560.dp)
           .verticalScroll(scrollState)
           .padding(horizontal = 16.dp, vertical = 14.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp),
+      verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-      Text(
-        text = "How to Play",
-        style = MaterialTheme.typography.displaySmall,
-        color = MaterialTheme.colorScheme.primary,
-      )
-      Text(
-        text = "Master 12 Soldiers Duel in under a minute",
-        style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
-
-      rules.forEach { (badge, title, body) ->
-        Card(
-          modifier = Modifier.fillMaxWidth(),
-          shape = RoundedCornerShape(18.dp),
-          colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-          border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)),
+      Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(26.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        border = BorderStroke(1.dp, SkyOutline),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+      ) {
+        Column(
+          modifier = Modifier.fillMaxWidth().padding(20.dp),
+          verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-          Row(
-            modifier = Modifier.fillMaxWidth().padding(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.Top,
-          ) {
-            Box(
-              modifier =
-                Modifier
-                  .size(32.dp)
-                  .clip(CircleShape)
-                  .background(
-                    Brush.verticalGradient(
-                      listOf(Color(0xFF8E3127), Color(0xFF6A2018))
-                    )
-                  ),
-              contentAlignment = Alignment.Center,
+          Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+              text = "How to play",
+              style = MaterialTheme.typography.displaySmall,
+              color = DeepSkyNavy,
+            )
+            Text(
+              text = "Master 12 Soldiers Duel in under a minute",
+              style = MaterialTheme.typography.bodyLarge,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+
+          rules.forEachIndexed { idx, (badge, title, body) ->
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
+              verticalAlignment = Alignment.Top,
             ) {
-              Text(
-                text = badge,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.ExtraBold,
-                color = Color.White,
-              )
+              Box(
+                modifier =
+                  Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(SilkSkyAccentBrush),
+                contentAlignment = Alignment.Center,
+              ) {
+                Text(
+                  text = badge,
+                  style = MaterialTheme.typography.titleSmall,
+                  fontWeight = FontWeight.ExtraBold,
+                  color = Color.White,
+                )
+              }
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = title,
+                  style = MaterialTheme.typography.titleMedium,
+                  color = DeepSkyNavy,
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                  text = body,
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = Color(0xFF334155),
+                )
+              }
             }
-            Column(modifier = Modifier.weight(1f)) {
-              Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
-              )
-              Spacer(modifier = Modifier.height(2.dp))
-              Text(
-                text = body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-              )
+            if (idx < rules.lastIndex) {
+              HorizontalDivider(color = Color(0xFFEEF2F7), thickness = 1.dp)
             }
           }
+
+          Spacer(modifier = Modifier.height(4.dp))
+
+          GradientPlayButton(
+            text = "Back to Menu",
+            icon = Icons.AutoMirrored.Filled.ArrowBack,
+            onClick = onBack,
+            testTag = "how_back_button",
+          )
         }
       }
 
-      Spacer(modifier = Modifier.height(4.dp))
-
-      GradientPlayButton(
-        text = "Back to Menu",
-        icon = Icons.AutoMirrored.Filled.ArrowBack,
-        onClick = onBack,
-        testTag = "how_back_button",
-      )
-
-      Spacer(modifier = Modifier.height(24.dp))
+      Spacer(modifier = Modifier.height(16.dp))
     }
   }
 }
