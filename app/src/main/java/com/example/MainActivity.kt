@@ -33,12 +33,15 @@ import com.example.ui.HowToPlayScreen
 import com.example.ui.MenuScreen
 import com.example.ui.StatsScreen
 import com.example.ui.theme.SoldiersDuelTheme
+import com.startapp.sdk.adsbase.StartAppSDK
 
 class MainActivity : ComponentActivity() {
   private val viewModel: GameViewModel by viewModels()
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    // TEMPORARY DIAGNOSTIC: remove before publishing a production build.
+    StartAppSDK.setTestAdsEnabled(true)
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
