@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
@@ -14,15 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
 
-        <meta-data
-            android:name="com.startapp.sdk.APPLICATION_ID"
-            android:value="211399491" />
-        <meta-data
-            android:name="com.startapp.sdk.SPLASH_ENABLED"
-            android:value="false" />
-        <meta-data
-            android:name="com.startapp.sdk.RETURN_ADS_ENABLED"
-            android:value="false" />
+        <meta-data android:name="com.startapp.sdk.APPLICATION_ID" android:value="211399491" />
+        <meta-data android:name="com.startapp.sdk.SPLASH_ENABLED" android:value="false" />
+        <meta-data android:name="com.startapp.sdk.RETURN_ADS_ENABLED" android:value="false" />
 
         <activity
             android:name=".MainActivity"
