@@ -21,35 +21,23 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.lifecycleScope
 import com.example.game.AppDestination
 import com.example.game.GameViewModel
-import com.example.ui.AdaptiveAdBanner
+import com.example.ui.StartIoBanner
 import com.example.ui.GameScreen
 import com.example.ui.HowToPlayScreen
 import com.example.ui.MenuScreen
 import com.example.ui.StatsScreen
 import com.example.ui.theme.SoldiersDuelTheme
-import com.google.android.gms.ads.MobileAds
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
-  private val mobileAdsInitialized = mutableStateOf(false)
   private val viewModel: GameViewModel by viewModels()
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    lifecycleScope.launch(Dispatchers.IO) {
-      MobileAds.initialize(this@MainActivity) {
-        runOnUiThread { mobileAdsInitialized.value = true }
-      }
-    }
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
@@ -57,7 +45,6 @@ class MainActivity : ComponentActivity() {
     setContent {
       SoldiersDuelTheme {
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-        val adsReady = mobileAdsInitialized.value
         val snackbarHostState = remember { SnackbarHostState() }
 
         LaunchedEffect(Unit) {
@@ -128,8 +115,8 @@ class MainActivity : ComponentActivity() {
               }
             }
 
-            if (uiState.destination == AppDestination.GAME && adsReady) {
-              AdaptiveAdBanner(adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID)
+            if (uiState.destination == AppDestination.GAME) {
+              StartIoBanner()
             }
           }
         }
