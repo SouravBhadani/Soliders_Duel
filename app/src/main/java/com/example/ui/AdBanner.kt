@@ -63,7 +63,7 @@ fun AdaptiveAdBanner(
         val adWidthDp = maxWidth.value.toInt().coerceAtLeast(320)
         val adSize =
           remember(adWidthDp) {
-            AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, adWidthDp)
+            AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, adWidthDp)
           }
 
         val adView =
