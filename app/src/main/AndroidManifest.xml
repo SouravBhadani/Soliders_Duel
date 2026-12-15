@@ -15,7 +15,7 @@
         android:theme="@style/Theme.MyApplication">
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-8111639853717428~4502090311" />
+            android:value="ca-app-pub-8111639853717428~6838172713" />
 
         <activity
             android:name=".MainActivity"
