@@ -58,7 +58,7 @@ enum class BoardTheme(
 ) {
   SILK_SKY(
     id = "silk_sky",
-    label = "Silk & Sky",
+    label = "Classic",
     frameTop = Color(0xFFDCEBFB),
     frameBottom = Color(0xFFF9D8E9),
     boardCenter = Color(0xFFFFFFFF),
@@ -98,7 +98,7 @@ enum class BoardTheme(
   ),
   NATURE(
     id = "nature",
-    label = "Botanical",
+    label = "Forest Grove",
     frameTop = Color(0xFF2E5433),
     frameBottom = Color(0xFF1B361F),
     boardCenter = Color(0xFFB4CF9A),
@@ -159,19 +159,19 @@ data class GameSettings(
   val difficulty: Difficulty = Difficulty.MEDIUM,
   val player0Name: String = "Player 1",
   val player1Name: String = "Player 2",
-  val color0Index: Int = GotiColor.PINK.ordinal,
-  val color1Index: Int = GotiColor.SKY_BLUE.ordinal,
-  val theme: BoardTheme = BoardTheme.SILK_SKY,
+  val color0Index: Int = GotiColor.ORANGE.ordinal,
+  val color1Index: Int = GotiColor.GREEN.ordinal,
+  val theme: BoardTheme = BoardTheme.NATURE,
   val soundEnabled: Boolean = true,
   val animationsEnabled: Boolean = true,
   val undoEnabled: Boolean = true,
   val hintsEnabled: Boolean = true,
 ) {
   val color0: GotiColor
-    get() = GotiColor.entries.getOrElse(color0Index) { GotiColor.PINK }
+    get() = GotiColor.entries.getOrElse(color0Index) { GotiColor.ORANGE }
 
   val color1: GotiColor
-    get() = GotiColor.entries.getOrElse(color1Index) { GotiColor.SKY_BLUE }
+    get() = GotiColor.entries.getOrElse(color1Index) { GotiColor.GREEN }
 
   fun displayName(player: Int): String =
     when (mode) {
@@ -188,8 +188,8 @@ class SettingsRepository(context: Context) {
     return try {
       val json = JSONObject(raw)
       val size = if (json.optInt("size", 5) == 9) 9 else 5
-      val c0 = json.optInt("c0", GotiColor.PINK.ordinal).coerceIn(0, GotiColor.entries.lastIndex)
-      var c1 = json.optInt("c1", GotiColor.SKY_BLUE.ordinal).coerceIn(0, GotiColor.entries.lastIndex)
+      val c0 = json.optInt("c0", GotiColor.ORANGE.ordinal).coerceIn(0, GotiColor.entries.lastIndex)
+      var c1 = json.optInt("c1", GotiColor.GREEN.ordinal).coerceIn(0, GotiColor.entries.lastIndex)
       if (c1 == c0) c1 = (c0 + 1) % GotiColor.entries.size
       GameSettings(
         size = size,
@@ -200,7 +200,7 @@ class SettingsRepository(context: Context) {
         player1Name = json.optString("n1", "Player 2").ifBlank { "Player 2" },
         color0Index = c0,
         color1Index = c1,
-        theme = BoardTheme.fromId(json.optString("theme", BoardTheme.SILK_SKY.id)),
+        theme = BoardTheme.fromId(json.optString("theme", BoardTheme.NATURE.id)),
         soundEnabled = json.optBoolean("snd", true),
         animationsEnabled = json.optBoolean("anim", true),
         undoEnabled = json.optBoolean("undo", true),
