@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Soldiers Duel</string>
     <string name="game_board_description">Soldiers Duel interactive board game</string>
+    <!-- Google-provided test IDs. Replace these with the app's AdMob IDs before production release. -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_banner_ad_unit_id">ca-app-pub-3940256099942544/6300978111</string>
 </resources>
