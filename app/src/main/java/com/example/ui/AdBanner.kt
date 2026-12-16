@@ -11,27 +11,31 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.viewinterop.AndroidView
-import com.startapp.sdk.ads.banner.Banner
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
 
 @Composable
-fun StartIoBanner(
-  modifier: Modifier = Modifier,
-) {
+fun AdMobBanner(modifier: Modifier = Modifier) {
   val isInspection = LocalInspectionMode.current
   Column(
     modifier = modifier
       .fillMaxWidth()
-      .background(MaterialTheme.colorScheme.background)
-      .testTag("ad_banner_container"),
+      .background(MaterialTheme.colorScheme.background),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f))
     if (!isInspection) {
       val context = LocalContext.current
       AndroidView(
-        factory = { Banner(it) },
+        factory = { viewContext ->
+          AdView(viewContext).apply {
+            adUnitId = viewContext.getString(com.example.R.string.admob_banner_ad_unit_id)
+            setAdSize(AdSize.BANNER)
+            loadAd(AdRequest.Builder().build())
+          }
+        },
         modifier = Modifier.fillMaxWidth().wrapContentHeight(),
       )
     }
