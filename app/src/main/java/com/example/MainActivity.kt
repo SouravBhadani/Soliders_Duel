@@ -16,26 +16,33 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.game.AppDestination
+import com.example.game.GameMode
 import com.example.game.GameViewModel
 import com.example.ui.StartIoBanner
 import com.example.ui.GameScreen
+import com.example.ui.HomeHubScreen
 import com.example.ui.HowToPlayScreen
 import com.example.ui.MenuScreen
 import com.example.ui.ProfileScreen
@@ -55,6 +62,7 @@ class MainActivity : ComponentActivity() {
       SoldiersDuelTheme {
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val snackbarHostState = remember { SnackbarHostState() }
+        var showMatchSetup by rememberSaveable { mutableStateOf(false) }
 
         LaunchedEffect(Unit) {
           viewModel.toast.collect { message ->
@@ -63,13 +71,13 @@ class MainActivity : ComponentActivity() {
           }
         }
 
-        BackHandler(enabled = uiState.destination != AppDestination.MENU) {
-          when (uiState.destination) {
-            AppDestination.GAME -> viewModel.leaveGame()
-            AppDestination.PROFILE -> viewModel.closeProfile()
-            AppDestination.HOW_TO_PLAY -> viewModel.closeHowToPlay()
-            AppDestination.STATS -> viewModel.closeStats()
-            AppDestination.MENU -> Unit
+        BackHandler(enabled = uiState.destination != AppDestination.MENU || showMatchSetup) {
+          when {
+            uiState.destination == AppDestination.MENU && showMatchSetup -> showMatchSetup = false
+            uiState.destination == AppDestination.GAME -> viewModel.leaveGame()
+            uiState.destination == AppDestination.PROFILE -> viewModel.closeProfile()
+            uiState.destination == AppDestination.HOW_TO_PLAY -> viewModel.closeHowToPlay()
+            uiState.destination == AppDestination.STATS -> viewModel.closeStats()
           }
         }
 
@@ -79,19 +87,34 @@ class MainActivity : ComponentActivity() {
           contentWindowInsets = WindowInsets.safeDrawing,
           snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
           bottomBar = {
-            if (uiState.destination == AppDestination.MENU || uiState.destination == AppDestination.PROFILE) {
-              NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+            if ((uiState.destination == AppDestination.MENU && !showMatchSetup) ||
+              uiState.destination == AppDestination.PROFILE
+            ) {
+              NavigationBar(containerColor = Color(0xFFFFFDF5)) {
                 NavigationBarItem(
                   selected = uiState.destination == AppDestination.MENU,
-                  onClick = { if (uiState.destination != AppDestination.MENU) viewModel.closeProfile() },
+                  onClick = {
+                    if (uiState.destination == AppDestination.PROFILE) viewModel.closeProfile()
+                    showMatchSetup = false
+                  },
                   icon = { Icon(Icons.Filled.Home, contentDescription = null) },
                   label = { Text("Home") },
+                  colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = Color(0xFFEF762E),
+                    selectedTextColor = Color(0xFF174C35),
+                    indicatorColor = Color(0xFFFFE7D1),
+                  ),
                 )
                 NavigationBarItem(
                   selected = uiState.destination == AppDestination.PROFILE,
                   onClick = viewModel::openProfile,
                   icon = { Icon(Icons.Filled.Person, contentDescription = null) },
                   label = { Text("Profile") },
+                  colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = Color(0xFFEF762E),
+                    selectedTextColor = Color(0xFF174C35),
+                    indicatorColor = Color(0xFFFFE7D1),
+                  ),
                 )
               }
             }
@@ -99,24 +122,45 @@ class MainActivity : ComponentActivity() {
         ) { innerPadding ->
           Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-              Crossfade(targetState = uiState.destination, label = "screenNav") { dest ->
+              Crossfade(targetState = uiState.destination to showMatchSetup, label = "screenNav") { (dest, setupOpen) ->
                 when (dest) {
-                  AppDestination.MENU ->
-                    MenuScreen(
-                      settings = uiState.settings,
-                      stats = uiState.stats,
-                      testResults = uiState.testResults,
-                      isRunningTests = uiState.isRunningTests,
-                      onUpdateSettings = viewModel::updateSettings,
-                      onStartGame = viewModel::startGame,
-                      onOpenHowToPlay = viewModel::openHowToPlay,
-                      onOpenStats = viewModel::openStats,
-                      onRunSelfTests = viewModel::runSelfTests,
-                    )
+                  AppDestination.MENU -> {
+                    if (setupOpen) {
+                      MenuScreen(
+                        settings = uiState.settings,
+                        stats = uiState.stats,
+                        testResults = uiState.testResults,
+                        isRunningTests = uiState.isRunningTests,
+                        onUpdateSettings = viewModel::updateSettings,
+                        onStartGame = {
+                          showMatchSetup = false
+                          viewModel.startGame()
+                        },
+                        onOpenHowToPlay = viewModel::openHowToPlay,
+                        onOpenStats = viewModel::openStats,
+                        onRunSelfTests = viewModel::runSelfTests,
+                        onBack = { showMatchSetup = false },
+                      )
+                    } else {
+                      HomeHubScreen(
+                        stats = uiState.stats,
+                        onPlay = { showMatchSetup = true },
+                        onChallenges = viewModel::openHowToPlay,
+                        onRewards = viewModel::openStats,
+                        onFriends = {
+                          viewModel.updateSettings { it.copy(mode = GameMode.PVP) }
+                          showMatchSetup = true
+                        },
+                        onProfile = viewModel::openProfile,
+                      )
+                    }
+                  }
                   AppDestination.PROFILE ->
                     ProfileScreen(
                       settings = uiState.settings,
+                      stats = uiState.stats,
                       onUpdateSettings = viewModel::updateSettings,
+                      onOpenStats = viewModel::openStats,
                     )
                   AppDestination.GAME -> {
                     val match = uiState.match
@@ -147,10 +191,7 @@ class MainActivity : ComponentActivity() {
                 }
               }
             }
-
-            if (uiState.destination == AppDestination.GAME) {
-              StartIoBanner()
-            }
+            if (uiState.destination == AppDestination.GAME) StartIoBanner()
           }
         }
       }

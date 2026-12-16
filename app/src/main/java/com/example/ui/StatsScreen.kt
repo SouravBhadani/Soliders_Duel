@@ -48,8 +48,8 @@ import com.example.game.StatsTracker
 import com.example.ui.theme.SilkBackdropBrush
 import com.example.ui.theme.SilkSkyAccentBrush
 
-private val SkyBlueAccent = Color(0xFF3B78D8)
-private val RosePinkAccent = Color(0xFFCF407C)
+private val SkyBlueAccent = Color(0xFFEF762E)
+private val RosePinkAccent = Color(0xFF168F88)
 
 @Composable
 fun StatsScreen(

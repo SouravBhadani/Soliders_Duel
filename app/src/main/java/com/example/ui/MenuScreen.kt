@@ -34,9 +34,11 @@ import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -76,6 +78,7 @@ fun MenuScreen(
   onOpenHowToPlay: () -> Unit,
   onOpenStats: () -> Unit,
   onRunSelfTests: () -> Unit,
+  onBack: () -> Unit,
 ) {
   val scrollState = rememberScrollState()
   Box(
@@ -94,7 +97,14 @@ fun MenuScreen(
           .padding(horizontal = 16.dp, vertical = 14.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-      // Top Silk & Sky Header (matches Game_Setup reference)
+      Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = onBack) {
+          Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to home", tint = DeepSkyNavy)
+        }
+        Text("Choose Your Challenge", style = MaterialTheme.typography.titleLarge, color = DeepSkyNavy, fontWeight = FontWeight.ExtraBold)
+      }
+
+      // Match setup is a dedicated screen; all existing match options and rules remain unchanged.
       Surface(
         shape = CircleShape,
         color = Color.White,
