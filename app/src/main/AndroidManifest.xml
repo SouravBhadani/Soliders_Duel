@@ -15,9 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
 
-        <meta-data android:name="com.startapp.sdk.APPLICATION_ID" android:value="211399491" />
-        <meta-data android:name="com.startapp.sdk.SPLASH_ENABLED" android:value="false" />
-        <meta-data android:name="com.startapp.sdk.RETURN_ADS_ENABLED" android:value="false" />
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="@string/admob_app_id" />
 
         <activity
             android:name=".MainActivity"
