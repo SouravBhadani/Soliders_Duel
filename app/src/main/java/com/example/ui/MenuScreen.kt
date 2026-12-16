@@ -141,12 +141,12 @@ fun MenuScreen(
         ) {
           Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-              text = "New Match Setup",
+              text = "Choose Your Challenge",
               style = MaterialTheme.typography.headlineSmall,
               color = DeepSkyNavy,
             )
             Text(
-              text = "Choose mode, AI level, board variant & names, then tap Start.",
+              text = "Pick your side, set the board and jump into the duel.",
               style = MaterialTheme.typography.bodyMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -393,138 +393,6 @@ fun MenuScreen(
       }
 
       Spacer(modifier = Modifier.height(14.dp))
-
-      // Section 2: Personalize Section (Board Preview, Board Style, Goti Colours, Preferences)
-      Card(
-        modifier = Modifier.fillMaxWidth().testTag("personalize_section"),
-        shape = RoundedCornerShape(26.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = BorderStroke(1.dp, SkyOutline),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-      ) {
-        Column(
-          modifier = Modifier.fillMaxWidth().padding(18.dp),
-          verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-          Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(
-              text = "Personalize",
-              style = MaterialTheme.typography.headlineSmall,
-              color = DeepSkyNavy,
-            )
-            Text(
-              text = "Customize board style, goti colours & preferences.",
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
-
-          // Live Board Preview
-          Box(
-            modifier =
-              Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFFF0F6E9))
-                .border(1.dp, SkyOutline, RoundedCornerShape(20.dp))
-                .padding(vertical = 14.dp),
-            contentAlignment = Alignment.Center,
-          ) {
-            PreviewBoardCanvas(
-              theme = settings.theme,
-              color0 = settings.color0,
-              color1 = settings.color1,
-              modifier = Modifier.fillMaxWidth(0.54f).widthIn(max = 192.dp),
-            )
-          }
-
-          // Board Style Carousel
-          Text(
-            text = "Board Style",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(vertical = 2.dp),
-          ) {
-            items(BoardTheme.entries) { theme ->
-              BoardThemeCard(
-                theme = theme,
-                selected = settings.theme == theme,
-                onClick = { onUpdateSettings { it.copy(theme = theme) } },
-              )
-            }
-          }
-
-          // Goti Colour Pickers
-          GotiGemPickerRow(
-            label = "Player 1 Goti Colour",
-            selected = settings.color0,
-            blocked = settings.color1,
-            onSelect = { c -> onUpdateSettings { it.copy(color0Index = c.ordinal) } },
-            testTagPrefix = "p1_color",
-          )
-          GotiGemPickerRow(
-            label = "Player 2 Goti Colour",
-            selected = settings.color1,
-            blocked = settings.color0,
-            onSelect = { c -> onUpdateSettings { it.copy(color1Index = c.ordinal) } },
-            testTagPrefix = "p2_color",
-          )
-
-          // Preferences Grid
-          Text(
-            text = "Preferences",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              PreferenceToggleTile(
-                label = "Sound",
-                icon = Icons.AutoMirrored.Filled.VolumeUp,
-                checked = settings.soundEnabled,
-                onToggle = { onUpdateSettings { it.copy(soundEnabled = !it.soundEnabled) } },
-                modifier = Modifier.weight(1f),
-                testTag = "sound_switch",
-              )
-              PreferenceToggleTile(
-                label = "Animations",
-                icon = Icons.Filled.AutoAwesome,
-                checked = settings.animationsEnabled,
-                onToggle = { onUpdateSettings { it.copy(animationsEnabled = !it.animationsEnabled) } },
-                modifier = Modifier.weight(1f),
-                testTag = "animations_switch",
-              )
-            }
-            Row(
-              modifier = Modifier.fillMaxWidth(),
-              horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              PreferenceToggleTile(
-                label = "Allow Undo",
-                icon = Icons.AutoMirrored.Filled.Undo,
-                checked = settings.undoEnabled,
-                onToggle = { onUpdateSettings { it.copy(undoEnabled = !it.undoEnabled) } },
-                modifier = Modifier.weight(1f),
-                testTag = "undo_switch",
-              )
-              PreferenceToggleTile(
-                label = "Move Hints",
-                icon = Icons.Filled.Lightbulb,
-                checked = settings.hintsEnabled,
-                onToggle = { onUpdateSettings { it.copy(hintsEnabled = !it.hintsEnabled) } },
-                modifier = Modifier.weight(1f),
-                testTag = "hints_switch",
-              )
-            }
-          }
-        }
-      }
 
       Spacer(modifier = Modifier.height(12.dp))
 
