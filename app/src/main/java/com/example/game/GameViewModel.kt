@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 
 enum class AppDestination {
   MENU,
+  PROFILE,
   GAME,
   HOW_TO_PLAY,
   STATS,
@@ -101,6 +102,16 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     sound.play(SoundCue.CLICK, _uiState.value.settings.soundEnabled)
     cancelJobs()
     _uiState.update { it.copy(destination = AppDestination.MENU, match = null) }
+  }
+
+  fun openProfile() {
+    sound.play(SoundCue.CLICK, _uiState.value.settings.soundEnabled)
+    _uiState.update { it.copy(destination = AppDestination.PROFILE) }
+  }
+
+  fun closeProfile() {
+    sound.play(SoundCue.CLICK, _uiState.value.settings.soundEnabled)
+    _uiState.update { it.copy(destination = AppDestination.MENU) }
   }
 
   fun openHowToPlay() {

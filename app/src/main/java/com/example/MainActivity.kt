@@ -17,6 +17,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -31,6 +38,7 @@ import com.example.ui.StartIoBanner
 import com.example.ui.GameScreen
 import com.example.ui.HowToPlayScreen
 import com.example.ui.MenuScreen
+import com.example.ui.ProfileScreen
 import com.example.ui.StatsScreen
 import com.example.ui.theme.SoldiersDuelTheme
 
@@ -58,6 +66,7 @@ class MainActivity : ComponentActivity() {
         BackHandler(enabled = uiState.destination != AppDestination.MENU) {
           when (uiState.destination) {
             AppDestination.GAME -> viewModel.leaveGame()
+            AppDestination.PROFILE -> viewModel.closeProfile()
             AppDestination.HOW_TO_PLAY -> viewModel.closeHowToPlay()
             AppDestination.STATS -> viewModel.closeStats()
             AppDestination.MENU -> Unit
@@ -69,6 +78,24 @@ class MainActivity : ComponentActivity() {
           containerColor = MaterialTheme.colorScheme.background,
           contentWindowInsets = WindowInsets.safeDrawing,
           snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+          bottomBar = {
+            if (uiState.destination == AppDestination.MENU || uiState.destination == AppDestination.PROFILE) {
+              NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                NavigationBarItem(
+                  selected = uiState.destination == AppDestination.MENU,
+                  onClick = { if (uiState.destination != AppDestination.MENU) viewModel.closeProfile() },
+                  icon = { Icon(Icons.Filled.Home, contentDescription = null) },
+                  label = { Text("Home") },
+                )
+                NavigationBarItem(
+                  selected = uiState.destination == AppDestination.PROFILE,
+                  onClick = viewModel::openProfile,
+                  icon = { Icon(Icons.Filled.Person, contentDescription = null) },
+                  label = { Text("Profile") },
+                )
+              }
+            }
+          },
         ) { innerPadding ->
           Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -85,6 +112,11 @@ class MainActivity : ComponentActivity() {
                       onOpenHowToPlay = viewModel::openHowToPlay,
                       onOpenStats = viewModel::openStats,
                       onRunSelfTests = viewModel::runSelfTests,
+                    )
+                  AppDestination.PROFILE ->
+                    ProfileScreen(
+                      settings = uiState.settings,
+                      onUpdateSettings = viewModel::updateSettings,
                     )
                   AppDestination.GAME -> {
                     val match = uiState.match
