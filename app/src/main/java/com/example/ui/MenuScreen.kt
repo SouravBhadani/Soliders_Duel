@@ -102,10 +102,10 @@ fun MenuScreen(
         shadowElevation = 2.dp,
       ) {
         Text(
-          text = "TRADITIONAL INDIAN STRATEGY",
+          text = "ADVENTURE · TACTICS · STRATEGY",
           style = MaterialTheme.typography.bodyMedium,
           fontWeight = FontWeight.Bold,
-          color = Color(0xFF475569),
+          color = Color(0xFF54705A),
           modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp),
         )
       }
@@ -119,7 +119,7 @@ fun MenuScreen(
         textAlign = TextAlign.Center,
       )
       Text(
-        text = "Silk & Sky Edition · Capture by jumping",
+        text = "Explore the board · Plan your move · Capture to win",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
@@ -344,7 +344,7 @@ fun MenuScreen(
               shape = RoundedCornerShape(16.dp),
               colors =
                 OutlinedTextFieldDefaults.colors(
-                  focusedBorderColor = Color(0xFF3B82F6),
+                  focusedBorderColor = Color(0xFFEF762E),
                   unfocusedBorderColor = SkyOutline,
                   focusedContainerColor = Color.White,
                   unfocusedContainerColor = Color.White,
@@ -363,7 +363,7 @@ fun MenuScreen(
                 shape = RoundedCornerShape(16.dp),
                 colors =
                   OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color(0xFF3B82F6),
+                    focusedBorderColor = Color(0xFFEF762E),
                     unfocusedBorderColor = SkyOutline,
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
@@ -425,7 +425,7 @@ fun MenuScreen(
               Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFFF6FAFF))
+                .background(Color(0xFFF0F6E9))
                 .border(1.dp, SkyOutline, RoundedCornerShape(20.dp))
                 .padding(vertical = 14.dp),
             contentAlignment = Alignment.Center,
