@@ -3,47 +3,48 @@ package com.example.ui.theme
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-// Silk & Sky Palette — Soft Sky Blue, Baby Pink Blush, Crisp Porcelain White & Royal Sky Blue
-val SilkBackground = Color(0xFFF3F6FC)
-val SilkMenuTop = Color(0xFFE6F0FE)
-val SilkBottomWash = Color(0xFFFDF0F6)
-val SilkSurface = Color(0xFFFFFFFF)
-val SilkSurfaceVariant = Color(0xFFF1F5FA)
-val SilkPinkContainer = Color(0xFFFDF2F7)
+// Concept C — Social & Gamified visual language: forest green, warm ivory,
+// adventure orange, lagoon teal and playful jewel accents.
+val SilkBackground = Color(0xFFF3F7EE)
+val SilkMenuTop = Color(0xFFE4F0D8)
+val SilkBottomWash = Color(0xFFFFF0DD)
+val SilkSurface = Color(0xFFFFFDF7)
+val SilkSurfaceVariant = Color(0xFFEDF3E8)
+val SilkPinkContainer = Color(0xFFFFE8D2)
 
-val SkyRoyalBlue = Color(0xFF2F6EC8)
-val DeepSkyNavy = Color(0xFF1D3549)
-val SkyTintContainer = Color(0xFFEDF5FF)
+val SkyRoyalBlue = Color(0xFFEF762E)       // Primary adventure orange
+val DeepSkyNavy = Color(0xFF183D32)        // Deep forest ink
+val SkyTintContainer = Color(0xFFFFE7D1)
 
-val SilkRosePink = Color(0xFFDB5A94)
-val RoseOutline = Color(0xFFECD7E5)
-val SkyOutline = Color(0xFFDCE5F2)
-val SlateInk = Color(0xFF1E293B)
-val SlateMuted = Color(0xFF5B6B7F)
-val ForestEmerald = Color(0xFF1F7A4C)
+val SilkRosePink = Color(0xFF168C83)       // Lagoon teal
+val RoseOutline = Color(0xFFF2CBAA)
+val SkyOutline = Color(0xFFD7E3D1)
+val SlateInk = Color(0xFF20372F)
+val SlateMuted = Color(0xFF687B6B)
+val ForestEmerald = Color(0xFF267A45)
 
 val SilkSkyAccentBrush =
   Brush.horizontalGradient(
     listOf(
-      Color(0xFF5B9DF9),
-      Color(0xFFA472CF),
-      Color(0xFFEB6B9D),
+      Color(0xFFFF9B38),
+      Color(0xFFEF762E),
+      Color(0xFFE85B35),
     )
   )
 
 val SilkPastelWashBrush =
   Brush.horizontalGradient(
     listOf(
-      Color(0xFFF5F8FE),
-      Color(0xFFFDF1F7),
+      Color(0xFFFFF4E7),
+      Color(0xFFEAF4E6),
     )
   )
 
 val SilkBackdropBrush =
   Brush.verticalGradient(
     listOf(
-      Color(0xFFE8F1FE),
-      Color(0xFFF5F7FC),
-      Color(0xFFFDF0F6),
+      Color(0xFFE3F0DC),
+      Color(0xFFF4F7EC),
+      Color(0xFFFFF1E1),
     )
   )
