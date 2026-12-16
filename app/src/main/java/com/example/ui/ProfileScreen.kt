@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -84,8 +85,8 @@ fun ProfileScreen(
             Text("Strategy Explorer", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD7E9D8))
             Text("${stats.totalGames} matches · ${stats.currentStreak} current streak", style = MaterialTheme.typography.bodySmall, color = Color(0xFFFFD18A))
           }
-          androidx.compose.material3.IconButton(onClick = onOpenStats) {
-            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.BarChart, contentDescription = "View statistics", tint = Color.White)
+          androidx.compose.material3.TextButton(onClick = onOpenStats) {
+            Text("Stats", color = Color.White)
           }
         }
       }
