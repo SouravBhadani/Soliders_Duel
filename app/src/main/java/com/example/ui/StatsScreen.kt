@@ -99,7 +99,7 @@ fun StatsScreen(
             Text(
               text = "Statistics dashboard",
               style = MaterialTheme.typography.headlineSmall,
-              color = Color(0xFF1D3549),
+              color = Color(0xFF183D32),
               maxLines = 1,
               overflow = TextOverflow.Ellipsis,
               modifier = Modifier.weight(1f),
@@ -114,7 +114,7 @@ fun StatsScreen(
               Text(
                 text = "Reset stats",
                 style = MaterialTheme.typography.labelLarge,
-                color = Color(0xFF1E293B),
+                color = Color(0xFF20372F),
               )
             }
           }
@@ -178,7 +178,7 @@ fun StatsScreen(
             text = "vs Computer Win / Loss Ratio",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF1D3549),
+            color = Color(0xFF183D32),
           )
 
           Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -257,8 +257,8 @@ private fun StatDashboardTile(
   Surface(
     modifier = modifier,
     shape = RoundedCornerShape(16.dp),
-    color = Color(0xFFFAFBFD),
-    border = BorderStroke(1.dp, Color(0xFFE7EEF7)),
+    color = Color(0xFFFFFDF7),
+    border = BorderStroke(1.dp, Color(0xFFD7E3D1)),
   ) {
     Column(
       modifier = Modifier.padding(horizontal = 13.dp, vertical = 12.dp),
@@ -268,7 +268,7 @@ private fun StatDashboardTile(
         text = label,
         style = MaterialTheme.typography.bodyMedium,
         fontWeight = FontWeight.Bold,
-        color = Color(0xFF64748B),
+        color = Color(0xFF687B6B),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -298,8 +298,8 @@ private fun DifficultyRatioCard(
   Surface(
     modifier = Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(14.dp),
-    color = Color(0xFFFAFBFD),
-    border = BorderStroke(1.dp, Color(0xFFE7EEF7)),
+    color = Color(0xFFFFFDF7),
+    border = BorderStroke(1.dp, Color(0xFFD7E3D1)),
   ) {
     Column(
       modifier = Modifier.padding(horizontal = 13.dp, vertical = 11.dp),
@@ -314,7 +314,7 @@ private fun DifficultyRatioCard(
           text = title,
           style = MaterialTheme.typography.titleSmall,
           fontWeight = FontWeight.Bold,
-          color = Color(0xFF1E293B),
+          color = Color(0xFF20372F),
         )
         Text(
           text = scoreText,
@@ -329,7 +329,7 @@ private fun DifficultyRatioCard(
             .fillMaxWidth()
             .height(7.dp)
             .clip(CircleShape)
-            .background(Color(0xFFFCE7F3)),
+            .background(Color(0xFFFFE8D2)),
       ) {
         if (fraction > 0f) {
             Box(
