@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -36,6 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.game.BoardTheme
 import com.example.game.GameSettings
+import com.example.game.GameStats
 import com.example.ui.theme.DeepSkyNavy
 import com.example.ui.theme.SilkBackdropBrush
 import com.example.ui.theme.SkyOutline
@@ -43,7 +45,9 @@ import com.example.ui.theme.SkyOutline
 @Composable
 fun ProfileScreen(
   settings: GameSettings,
+  stats: GameStats,
   onUpdateSettings: ((GameSettings) -> GameSettings) -> Unit,
+  onOpenStats: () -> Unit,
 ) {
   val scrollState = rememberScrollState()
   Box(
@@ -61,6 +65,30 @@ fun ProfileScreen(
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
+      Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF173F32)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+      ) {
+        androidx.compose.foundation.layout.Row(
+          modifier = Modifier.fillMaxWidth().padding(18.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          Box(modifier = Modifier.size(58.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFFFFD18A)), contentAlignment = Alignment.Center) {
+            Text(settings.player0Name.trim().firstOrNull()?.uppercase() ?: "S", style = MaterialTheme.typography.headlineSmall, color = Color(0xFF173F32))
+          }
+          Spacer(Modifier.width(14.dp))
+          Column(modifier = Modifier.weight(1f)) {
+            Text(settings.player0Name.ifBlank { "Player 1" }, style = MaterialTheme.typography.titleLarge, color = Color.White, fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold)
+            Text("Strategy Explorer", style = MaterialTheme.typography.bodyMedium, color = Color(0xFFD7E9D8))
+            Text("${stats.totalGames} matches · ${stats.currentStreak} current streak", style = MaterialTheme.typography.bodySmall, color = Color(0xFFFFD18A))
+          }
+          androidx.compose.material3.IconButton(onClick = onOpenStats) {
+            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.BarChart, contentDescription = "View statistics", tint = Color.White)
+          }
+        }
+      }
       Card(
         modifier = Modifier.fillMaxWidth().testTag("personalize_section"),
         shape = RoundedCornerShape(26.dp),
