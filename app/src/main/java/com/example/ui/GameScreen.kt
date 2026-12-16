@@ -294,12 +294,12 @@ fun GameScreen(
         ) {
           // Left-accented Status Bar
           val accentBarColor =
-            if (match.game.cont >= 0) Color(0xFFD9468F) else Color(0xFF3B82F6)
+            if (match.game.cont >= 0) Color(0xFF168C83) else Color(0xFFEF762E)
           val statusBgBrush =
             if (match.game.cont >= 0) {
-              Brush.horizontalGradient(listOf(Color(0xFFEEF2FF), Color(0xFFFCE7F3)))
+              Brush.horizontalGradient(listOf(Color(0xFFE7F3E9), Color(0xFFFFE8D2)))
             } else {
-              Brush.horizontalGradient(listOf(Color(0xFFF1F6FE), Color(0xFFFDF2F7)))
+              Brush.horizontalGradient(listOf(Color(0xFFEAF4E6), Color(0xFFFDF2F7)))
             }
           Row(
             modifier =
@@ -335,9 +335,9 @@ fun GameScreen(
                 .widthIn(max = 460.dp)
                 .clip(RoundedCornerShape(22.dp))
                 .background(
-                  Brush.verticalGradient(listOf(Color(0xFFF6FAFF), Color(0xFFECF4FD)))
+                  Brush.verticalGradient(listOf(Color(0xFFF0F6E9), Color(0xFFE5F0DE)))
                 )
-                .border(1.dp, Color(0xFFDCE7F5), RoundedCornerShape(22.dp))
+                .border(1.dp, Color(0xFFD7E3D1), RoundedCornerShape(22.dp))
                 .padding(6.dp),
             contentAlignment = Alignment.Center,
           ) {
@@ -488,7 +488,7 @@ private fun PlayerDuelCard(
 ) {
   val borderColor by
     animateColorAsState(
-      targetValue = if (isActive) Color(0xFF3B82F6) else SkyOutline,
+      targetValue = if (isActive) Color(0xFFEF762E) else SkyOutline,
       label = "duelBorder",
     )
 
@@ -569,7 +569,7 @@ private fun DockPillButton(
     when {
       !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
       primaryGradient -> Color.White
-      else -> Color(0xFF1E293B)
+      else -> Color(0xFF20372F)
     }
   val border =
     when {
@@ -636,7 +636,7 @@ private data class ConfettiParticle(
 private val ConfettiPalette =
   listOf(
     Color(0xFFEC4899),
-    Color(0xFF3B82F6),
+    Color(0xFFEF762E),
     Color(0xFFF59E0B),
     Color(0xFF10B981),
     Color(0xFF8B5CF6),
