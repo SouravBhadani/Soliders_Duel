@@ -23,8 +23,8 @@ val Typography =
       ),
     headlineSmall =
       TextStyle(
-        fontFamily = DisplayFontFamily,
-        fontWeight = FontWeight.Bold,
+        fontFamily = BodyFontFamily,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
       ),

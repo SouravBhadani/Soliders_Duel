@@ -71,7 +71,7 @@ fun GotiGemDot(
         )
         .border(
           width = if (selected) 2.5.dp else 1.2.dp,
-          color = if (selected) Color(0xFF3898EC) else Color.Black.copy(alpha = 0.22f),
+          color = if (selected) Color(0xFFEF762E) else Color.Black.copy(alpha = 0.22f),
           shape = CircleShape,
         ),
     contentAlignment = Alignment.Center,
@@ -80,7 +80,7 @@ fun GotiGemDot(
       Icon(
         imageVector = Icons.Filled.Check,
         contentDescription = "Selected",
-        tint = if (color.isLight) Color(0xFF1E293B) else Color.White,
+        tint = if (color.isLight) Color(0xFF20372F) else Color.White,
         modifier = Modifier.size(size * 0.55f),
       )
     }
@@ -163,7 +163,7 @@ fun BoardThemeCard(
 ) {
   val borderColor by
     animateColorAsState(
-      targetValue = if (selected) Color(0xFF3898EC) else SkyOutline,
+      targetValue = if (selected) Color(0xFFEF762E) else SkyOutline,
       label = "themeBorder",
     )
   Surface(
@@ -175,7 +175,7 @@ fun BoardThemeCard(
         .clickable(onClick = onClick)
         .testTag("theme_card_${theme.id}"),
     shape = RoundedCornerShape(16.dp),
-    color = if (selected) Color(0xFFF0F6FF) else Color.White,
+    color = if (selected) Color(0xFFFFF0DF) else Color.White,
     border = BorderStroke(if (selected) 2.2.dp else 1.2.dp, borderColor),
     tonalElevation = if (selected) 2.dp else 0.dp,
   ) {
@@ -237,7 +237,7 @@ fun ChoiceCard(
 ) {
   val borderColor by
     animateColorAsState(
-      targetValue = if (selected) Color(0xFF3898EC) else SkyOutline,
+      targetValue = if (selected) Color(0xFFEF762E) else SkyOutline,
       label = "choiceBorder",
     )
 
@@ -256,7 +256,7 @@ fun ChoiceCard(
       modifier =
         Modifier
           .background(
-            if (selected) Brush.linearGradient(listOf(Color(0xFFF0F6FF), Color(0xFFFDF2F8)))
+            if (selected) Brush.linearGradient(listOf(Color(0xFFFFF0DF), Color(0xFFE7F3E9)))
             else Brush.linearGradient(listOf(Color.White, Color.White))
           )
           .padding(horizontal = 12.dp, vertical = 11.dp),
@@ -269,13 +269,13 @@ fun ChoiceCard(
             .size(36.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(Color.White)
-            .border(1.dp, if (selected) Color(0xFF93C5FD) else SkyOutline, RoundedCornerShape(10.dp)),
+            .border(1.dp, if (selected) Color(0xFFF5B36E) else SkyOutline, RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
           imageVector = icon,
           contentDescription = null,
-          tint = if (selected) Color(0xFF2563EB) else Color(0xFF4A86C5),
+          tint = if (selected) Color(0xFFEF762E) else Color(0xFF168C83),
           modifier = Modifier.size(19.dp),
         )
       }
@@ -453,7 +453,7 @@ fun PastelActionButton(
   Button(
     onClick = onClick,
     shape = CircleShape,
-    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color(0xFF1E293B)),
+    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color(0xFF20372F)),
     border = BorderStroke(1.2.dp, RoseOutline),
     contentPadding = PaddingValues(0.dp),
     modifier =
@@ -475,7 +475,7 @@ fun PastelActionButton(
         text = text,
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
-        color = Color(0xFF1E293B),
+        color = Color(0xFF20372F),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )

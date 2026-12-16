@@ -148,12 +148,12 @@ fun HowToPlayScreen(onBack: () -> Unit) {
                 Text(
                   text = body,
                   style = MaterialTheme.typography.bodyMedium,
-                  color = Color(0xFF334155),
+                  color = Color(0xFF405B49),
                 )
               }
             }
             if (idx < rules.lastIndex) {
-              HorizontalDivider(color = Color(0xFFEEF2F7), thickness = 1.dp)
+              HorizontalDivider(color = Color(0xFFE6EDE1), thickness = 1.dp)
             }
           }
 
