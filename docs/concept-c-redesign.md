@@ -15,6 +15,8 @@ This is a visual redesign only. It does not add online multiplayer, friends, lea
 
 ## Review checklist
 - [ ] Build debug APK and run unit tests.
+- [ ] Check Home/Profile navigation and Android back behaviour.
+- [ ] Confirm personalization controls are available only from Profile, not Home.
 - [ ] Check first launch and saved-settings migration.
 - [ ] Review 5×5 and 9×9 boards in Forest Grove and other existing board themes.
 - [ ] Verify PVP and AI match flows, undo, hints, pause, restart, result overlay.
