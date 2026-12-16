@@ -3,6 +3,7 @@ package com.example
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import com.google.android.gms.ads.MobileAds
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -40,7 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.game.AppDestination
 import com.example.game.GameMode
 import com.example.game.GameViewModel
-import com.example.ui.StartIoBanner
+import com.example.ui.AdMobBanner
 import com.example.ui.GameScreen
 import com.example.ui.HomeHubScreen
 import com.example.ui.HowToPlayScreen
@@ -54,6 +55,7 @@ class MainActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    MobileAds.initialize(this)
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
@@ -191,7 +193,7 @@ class MainActivity : ComponentActivity() {
                 }
               }
             }
-            if (uiState.destination == AppDestination.GAME) StartIoBanner()
+            if (uiState.destination == AppDestination.GAME) AdMobBanner()
           }
         }
       }
