@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -89,7 +90,7 @@ class MainActivity : ComponentActivity() {
           contentWindowInsets = WindowInsets.safeDrawing,
           snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
           bottomBar = {
-            Column {
+            Column(modifier = Modifier.navigationBarsPadding()) {
               if ((uiState.destination == AppDestination.MENU && !showMatchSetup) ||
                 uiState.destination == AppDestination.PROFILE
               ) {
