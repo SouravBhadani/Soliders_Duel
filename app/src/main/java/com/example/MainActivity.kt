@@ -15,6 +15,9 @@ import androidx.activity.viewModels
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,6 +44,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.game.AppDestination
 import com.example.game.GameMode
@@ -135,6 +142,24 @@ class MainActivity : ComponentActivity() {
           },
         ) { innerPadding ->
           Column(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
+            Row(
+              modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+              verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+            ) {
+              androidx.compose.foundation.Image(
+                painter = painterResource(id = com.example.R.drawable.soldiers_duel_brand),
+                contentDescription = "Soldiers Duel",
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(10.dp)),
+                contentScale = ContentScale.Crop,
+              )
+              Text(
+                text = "SOLDIERS DUEL",
+                modifier = Modifier.padding(start = 10.dp),
+                style = MaterialTheme.typography.titleSmall,
+                color = Color(0xFF17213B),
+                fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
+              )
+            }
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
               Crossfade(targetState = uiState.destination to showMatchSetup, label = "screenNav") { (dest, setupOpen) ->
                 when (dest) {
