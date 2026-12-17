@@ -89,36 +89,39 @@ class MainActivity : ComponentActivity() {
           contentWindowInsets = WindowInsets.safeDrawing,
           snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
           bottomBar = {
-            if ((uiState.destination == AppDestination.MENU && !showMatchSetup) ||
-              uiState.destination == AppDestination.PROFILE
-            ) {
-              NavigationBar(containerColor = Color(0xFFFFFDF5)) {
-                NavigationBarItem(
-                  selected = uiState.destination == AppDestination.MENU,
-                  onClick = {
-                    if (uiState.destination == AppDestination.PROFILE) viewModel.closeProfile()
-                    showMatchSetup = false
-                  },
-                  icon = { Icon(Icons.Filled.Home, contentDescription = null) },
-                  label = { Text("Home") },
-                  colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFFEF762E),
-                    selectedTextColor = Color(0xFF174C35),
-                    indicatorColor = Color(0xFFFFE7D1),
-                  ),
-                )
-                NavigationBarItem(
-                  selected = uiState.destination == AppDestination.PROFILE,
-                  onClick = viewModel::openProfile,
-                  icon = { Icon(Icons.Filled.Person, contentDescription = null) },
-                  label = { Text("Profile") },
-                  colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color(0xFFEF762E),
-                    selectedTextColor = Color(0xFF174C35),
-                    indicatorColor = Color(0xFFFFE7D1),
-                  ),
-                )
+            Column {
+              if ((uiState.destination == AppDestination.MENU && !showMatchSetup) ||
+                uiState.destination == AppDestination.PROFILE
+              ) {
+                NavigationBar(containerColor = Color(0xFFFFFDF5)) {
+                  NavigationBarItem(
+                    selected = uiState.destination == AppDestination.MENU,
+                    onClick = {
+                      if (uiState.destination == AppDestination.PROFILE) viewModel.closeProfile()
+                      showMatchSetup = false
+                    },
+                    icon = { Icon(Icons.Filled.Home, contentDescription = null) },
+                    label = { Text("Home") },
+                    colors = NavigationBarItemDefaults.colors(
+                      selectedIconColor = Color(0xFFEF762E),
+                      selectedTextColor = Color(0xFF174C35),
+                      indicatorColor = Color(0xFFFFE7D1),
+                    ),
+                  )
+                  NavigationBarItem(
+                    selected = uiState.destination == AppDestination.PROFILE,
+                    onClick = viewModel::openProfile,
+                    icon = { Icon(Icons.Filled.Person, contentDescription = null) },
+                    label = { Text("Profile") },
+                    colors = NavigationBarItemDefaults.colors(
+                      selectedIconColor = Color(0xFFEF762E),
+                      selectedTextColor = Color(0xFF174C35),
+                      indicatorColor = Color(0xFFFFE7D1),
+                    ),
+                  )
+                }
               }
+              AdMobBanner()
             }
           },
         ) { innerPadding ->
@@ -193,7 +196,6 @@ class MainActivity : ComponentActivity() {
                 }
               }
             }
-            if (uiState.destination == AppDestination.GAME) AdMobBanner()
           }
         }
       }
