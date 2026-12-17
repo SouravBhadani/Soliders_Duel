@@ -51,6 +51,7 @@ fun ProfileScreen(
   onUpdateSettings: ((GameSettings) -> GameSettings) -> Unit,
   onOpenStats: () -> Unit,
   onPrivacyChoices: () -> Unit,
+  onOpenPrivacyPolicy: () -> Unit,
   showPrivacyChoices: Boolean,
 ) {
   val scrollState = rememberScrollState()
@@ -158,6 +159,9 @@ fun ProfileScreen(
             }
           }
         }
+      }
+      TextButton(onClick = onOpenPrivacyPolicy, modifier = Modifier.fillMaxWidth()) {
+        Text("Privacy policy")
       }
       if (showPrivacyChoices) {
         TextButton(onClick = onPrivacyChoices, modifier = Modifier.fillMaxWidth()) {
