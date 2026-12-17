@@ -59,6 +59,7 @@ class MainActivity : ComponentActivity() {
   private lateinit var consentInformation: ConsentInformation
   private var adsInitialized = false
   private var canRequestAds by mutableStateOf(false)
+  private var privacyOptionsRequired by mutableStateOf(false)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -175,6 +176,7 @@ class MainActivity : ComponentActivity() {
                       onUpdateSettings = viewModel::updateSettings,
                       onOpenStats = viewModel::openStats,
                       onPrivacyChoices = ::showPrivacyChoices,
+                      showPrivacyChoices = privacyOptionsRequired,
                     )
                   AppDestination.GAME -> {
                     val match = uiState.match
@@ -229,6 +231,8 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun updateAdRequestPermission() {
+    privacyOptionsRequired = consentInformation.privacyOptionsRequirementStatus ==
+      ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
     if (consentInformation.canRequestAds()) {
       canRequestAds = true
       if (!adsInitialized) {
