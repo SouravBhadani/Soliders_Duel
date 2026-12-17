@@ -2,6 +2,8 @@ package com.example
 
 import android.graphics.Color as AndroidColor
 import android.os.Bundle
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import com.google.android.gms.ads.MobileAds
 import com.google.android.ump.ConsentInformation
@@ -201,6 +203,7 @@ class MainActivity : ComponentActivity() {
                       onUpdateSettings = viewModel::updateSettings,
                       onOpenStats = viewModel::openStats,
                       onPrivacyChoices = ::showPrivacyChoices,
+                      onOpenPrivacyPolicy = { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://soldiers-duel.games.skyr.space/privacy-policy.html"))) },
                       showPrivacyChoices = privacyOptionsRequired,
                     )
                   AppDestination.GAME -> {
