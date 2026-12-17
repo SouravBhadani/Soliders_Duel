@@ -29,6 +29,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,8 @@ fun ProfileScreen(
   stats: GameStats,
   onUpdateSettings: ((GameSettings) -> GameSettings) -> Unit,
   onOpenStats: () -> Unit,
+  onPrivacyChoices: () -> Unit,
+  showPrivacyChoices: Boolean,
 ) {
   val scrollState = rememberScrollState()
   Box(
@@ -154,6 +157,11 @@ fun ProfileScreen(
                 { onUpdateSettings { it.copy(hintsEnabled = !it.hintsEnabled) } }, Modifier.weight(1f), "hints_switch")
             }
           }
+        }
+      }
+      if (showPrivacyChoices) {
+        TextButton(onClick = onPrivacyChoices, modifier = Modifier.fillMaxWidth()) {
+          Text("Privacy choices")
         }
       }
       Spacer(modifier = Modifier.height(18.dp))

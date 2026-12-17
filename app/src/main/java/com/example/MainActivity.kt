@@ -4,6 +4,9 @@ import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import com.google.android.gms.ads.MobileAds
+import com.google.android.ump.ConsentInformation
+import com.google.android.ump.ConsentRequestParameters
+import com.google.android.ump.UserMessagingPlatform
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -53,10 +56,15 @@ import com.example.ui.theme.SoldiersDuelTheme
 
 class MainActivity : ComponentActivity() {
   private val viewModel: GameViewModel by viewModels()
+  private lateinit var consentInformation: ConsentInformation
+  private var adsInitialized = false
+  private var canRequestAds by mutableStateOf(false)
+  private var privacyOptionsRequired by mutableStateOf(false)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    MobileAds.initialize(this)
+    consentInformation = UserMessagingPlatform.getConsentInformation(this)
+    requestAdConsent()
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
@@ -122,7 +130,7 @@ class MainActivity : ComponentActivity() {
                   )
                 }
               }
-              AdMobBanner()
+              AdMobBanner(canRequestAds = canRequestAds)
             }
           },
         ) { innerPadding ->
@@ -167,6 +175,8 @@ class MainActivity : ComponentActivity() {
                       stats = uiState.stats,
                       onUpdateSettings = viewModel::updateSettings,
                       onOpenStats = viewModel::openStats,
+                      onPrivacyChoices = ::showPrivacyChoices,
+                      showPrivacyChoices = privacyOptionsRequired,
                     )
                   AppDestination.GAME -> {
                     val match = uiState.match
@@ -200,6 +210,43 @@ class MainActivity : ComponentActivity() {
           }
         }
       }
+    }
+  }
+
+  private fun requestAdConsent() {
+    val parameters = ConsentRequestParameters.Builder().build()
+    consentInformation.requestConsentInfoUpdate(
+      this,
+      parameters,
+      {
+        UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) {
+          updateAdRequestPermission()
+        }
+      },
+      {
+        updateAdRequestPermission()
+      },
+    )
+    updateAdRequestPermission()
+  }
+
+  private fun updateAdRequestPermission() {
+    privacyOptionsRequired = consentInformation.privacyOptionsRequirementStatus ==
+      ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+    if (consentInformation.canRequestAds()) {
+      canRequestAds = true
+      if (!adsInitialized) {
+        adsInitialized = true
+        MobileAds.initialize(this)
+      }
+    } else {
+      canRequestAds = false
+    }
+  }
+
+  private fun showPrivacyChoices() {
+    UserMessagingPlatform.showPrivacyOptionsForm(this) {
+      updateAdRequestPermission()
     }
   }
 }

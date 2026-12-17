@@ -17,7 +17,7 @@ import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 
 @Composable
-fun AdMobBanner(modifier: Modifier = Modifier) {
+fun AdMobBanner(canRequestAds: Boolean, modifier: Modifier = Modifier) {
   val isInspection = LocalInspectionMode.current
   Column(
     modifier = modifier
@@ -26,7 +26,7 @@ fun AdMobBanner(modifier: Modifier = Modifier) {
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f))
-    if (!isInspection) {
+    if (!isInspection && canRequestAds) {
       val context = LocalContext.current
       AndroidView(
         factory = { viewContext ->
