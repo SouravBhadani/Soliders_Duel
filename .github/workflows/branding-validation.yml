@@ -1,0 +1,49 @@
+name: Soldiers Duel - Branding Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/src/main/**'
+      - 'index.html'
+      - 'public/assets/**'
+      - '.github/workflows/branding-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android build, tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Create temporary debug keystore
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          mkdir -p "$HOME/.android"
+          cp "$RUNNER_TEMP/debug.keystore" "$HOME/.android/debug.keystore"
+      - name: Run unit tests
+        run: ./gradlew --no-configuration-cache testDebugUnitTest
+      - name: Run lint
+        run: ./gradlew lintDebug
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug
+
+  website:
+    name: Website branding asset checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SVG and website references
+        run: |
+          test -s public/assets/soldiers-duel-brand.svg
+          grep -q 'public/assets/soldiers-duel-brand.svg' index.html
+          grep -q 'rel="icon"' index.html
+          grep -q '<title>Soldiers Duel' index.html
+          ! grep -q 'Silk &amp; Sky Edition' index.html
