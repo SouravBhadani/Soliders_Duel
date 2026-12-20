@@ -34,7 +34,7 @@ jobs:
       - name: Create CI debug keystore
         run: >-
           keytool -genkeypair -v
-          -keystore debug.keystore
+          -keystore app/debug.keystore
           -storepass android
           -alias androiddebugkey
           -keypass android
