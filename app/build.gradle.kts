@@ -16,8 +16,8 @@ android {
     applicationId = "com.skyr.soldiersduel.k7m2xp"
     minSdk = 24
     targetSdk = 36
-    versionCode = 9
-    versionName = "1.0.8"
+    versionCode = 10
+    versionName = "1.0.9"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
