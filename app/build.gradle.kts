@@ -20,6 +20,11 @@ android {
     versionName = "1.0.9"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Include native debug symbols in the App Bundle for Play Console crash diagnostics.
+    ndk {
+      debugSymbolLevel = "FULL"
+    }
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
