@@ -204,6 +204,7 @@ class MainActivity : ComponentActivity() {
                       onOpenStats = viewModel::openStats,
                       onPrivacyChoices = ::showPrivacyChoices,
                       onOpenPrivacyPolicy = { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://soldiers-duel.games.skyr.space/privacy-policy.html"))) },
+                      onOpenTerms = { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://soldiers-duel.games.skyr.space/terms.html"))) },
                       showPrivacyChoices = privacyOptionsRequired,
                     )
                   AppDestination.GAME -> {
